@@ -34,13 +34,9 @@
   {#key data.league.id}
     <GoalsScatter {rows} league={data.league} {leagues} />
   {/key}
-  <p class="src">Data: <a href="https://www.football-data.co.uk/">football-data.co.uk</a>, <a href="https://github.com/jalapic/engsoccerdata">engsoccerdata</a>
-    and <a href="https://en.wikipedia.org/">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
 </main>
 
 <style>
   /* the chart's own band, as on the old chart page */
   .band { padding: 14px max(4vw, 16px) 0; max-width: var(--tz-max); margin: 0 auto; }
-  .src { margin: 16px 0 0; font-size: 13px; color: var(--tz-ink2); }
-  .src a { color: inherit; }
 </style>
