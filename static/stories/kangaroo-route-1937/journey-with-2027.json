@@ -1,0 +1,591 @@
+{
+ "title": "London to Sydney in 1937, back non-stop in 2027",
+ "flights": [
+  {
+   "from": {
+    "name": "London (Waterloo)",
+    "lat": 51.503,
+    "lon": -0.113
+   },
+   "to": {
+    "name": "Southampton (Hythe)",
+    "lat": 50.873,
+    "lon": -1.398
+   },
+   "flight": "Train"
+  },
+  {
+   "from": {
+    "name": "Southampton (Hythe)",
+    "lat": 50.873,
+    "lon": -1.398
+   },
+   "to": {
+    "name": "Mâcon, on the Saône",
+    "lat": 46.31,
+    "lon": 4.84
+   },
+   "flight": "Imperial Airways, Short Empire flying boat"
+  },
+  {
+   "from": {
+    "name": "Mâcon, on the Saône",
+    "lat": 46.31,
+    "lon": 4.84
+   },
+   "to": {
+    "name": "Marseilles, Marignane",
+    "lat": 43.44,
+    "lon": 5.2
+   },
+   "flight": "Imperial Airways, Short Empire flying boat"
+  },
+  {
+   "from": {
+    "name": "Marseilles, Marignane",
+    "lat": 43.44,
+    "lon": 5.2
+   },
+   "to": {
+    "name": "Lake Bracciano",
+    "lat": 42.12,
+    "lon": 12.23
+   },
+   "flight": "Imperial Airways, Short Empire flying boat",
+   "note": "The stop for Rome"
+  },
+  {
+   "from": {
+    "name": "Lake Bracciano",
+    "lat": 42.12,
+    "lon": 12.23
+   },
+   "to": {
+    "name": "Brindisi (harbour)",
+    "lat": 40.64,
+    "lon": 17.95
+   },
+   "flight": "Imperial Airways, Short Empire flying boat"
+  },
+  {
+   "from": {
+    "name": "Brindisi (harbour)",
+    "lat": 40.64,
+    "lon": 17.95
+   },
+   "to": {
+    "name": "Athens, Phaleron Bay",
+    "lat": 37.93,
+    "lon": 23.68
+   },
+   "flight": "Imperial Airways, Short Empire flying boat"
+  },
+  {
+   "from": {
+    "name": "Athens, Phaleron Bay",
+    "lat": 37.93,
+    "lon": 23.68
+   },
+   "to": {
+    "name": "Alexandria (harbour)",
+    "lat": 31.19,
+    "lon": 29.87
+   },
+   "flight": "Imperial Airways, Short Empire flying boat"
+  },
+  {
+   "from": {
+    "name": "Alexandria (harbour)",
+    "lat": 31.19,
+    "lon": 29.87
+   },
+   "to": {
+    "name": "RAF Gaza",
+    "lat": 31.501,
+    "lon": 34.456
+   },
+   "flight": "Imperial Airways, Handley Page HP42"
+  },
+  {
+   "from": {
+    "name": "RAF Gaza",
+    "lat": 31.501,
+    "lon": 34.456
+   },
+   "to": {
+    "name": "Baghdad (West Aerodrome)",
+    "lat": 33.327,
+    "lon": 44.368
+   },
+   "flight": "Imperial Airways, Handley Page HP42"
+  },
+  {
+   "from": {
+    "name": "Baghdad (West Aerodrome)",
+    "lat": 33.327,
+    "lon": 44.368
+   },
+   "to": {
+    "name": "Basra (old airport, Shatt al-Arab)",
+    "lat": 30.56,
+    "lon": 47.78
+   },
+   "flight": "Imperial Airways, Handley Page HP42"
+  },
+  {
+   "from": {
+    "name": "Basra (old airport, Shatt al-Arab)",
+    "lat": 30.56,
+    "lon": 47.78
+   },
+   "to": {
+    "name": "Kuwait",
+    "lat": 29.33,
+    "lon": 47.98
+   },
+   "flight": "Imperial Airways, Handley Page HP42"
+  },
+  {
+   "from": {
+    "name": "Kuwait",
+    "lat": 29.33,
+    "lon": 47.98
+   },
+   "to": {
+    "name": "Bahrain (Muharraq)",
+    "lat": 26.271,
+    "lon": 50.634
+   },
+   "flight": "Imperial Airways, Handley Page HP42"
+  },
+  {
+   "from": {
+    "name": "Bahrain (Muharraq)",
+    "lat": 26.271,
+    "lon": 50.634
+   },
+   "to": {
+    "name": "Sharjah (Mahatta Fort)",
+    "lat": 25.346,
+    "lon": 55.395
+   },
+   "flight": "Imperial Airways, Handley Page HP42",
+   "note": "A fort built as a rest house for air passengers"
+  },
+  {
+   "from": {
+    "name": "Sharjah (Mahatta Fort)",
+    "lat": 25.346,
+    "lon": 55.395
+   },
+   "to": {
+    "name": "Gwadar",
+    "lat": 25.12,
+    "lon": 62.33
+   },
+   "flight": "Imperial Airways, Handley Page HP42"
+  },
+  {
+   "from": {
+    "name": "Gwadar",
+    "lat": 25.12,
+    "lon": 62.33
+   },
+   "to": {
+    "name": "Karachi (Drigh Road)",
+    "lat": 24.878,
+    "lon": 67.116
+   },
+   "flight": "Imperial Airways, Handley Page HP42",
+   "note": "Change of airline: on with Indian Trans-Continental"
+  },
+  {
+   "from": {
+    "name": "Karachi (Drigh Road)",
+    "lat": 24.878,
+    "lon": 67.116
+   },
+   "to": {
+    "name": "Jodhpur",
+    "lat": 26.257,
+    "lon": 73.052
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Jodhpur",
+    "lat": 26.257,
+    "lon": 73.052
+   },
+   "to": {
+    "name": "Delhi (Willingdon Airfield)",
+    "lat": 28.584,
+    "lon": 77.206
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Delhi (Willingdon Airfield)",
+    "lat": 28.584,
+    "lon": 77.206
+   },
+   "to": {
+    "name": "Cawnpore (Kanpur)",
+    "lat": 26.4,
+    "lon": 80.41
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Cawnpore (Kanpur)",
+    "lat": 26.4,
+    "lon": 80.41
+   },
+   "to": {
+    "name": "Allahabad (Bamrauli)",
+    "lat": 25.44,
+    "lon": 81.734
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Allahabad (Bamrauli)",
+    "lat": 25.44,
+    "lon": 81.734
+   },
+   "to": {
+    "name": "Calcutta (Dum Dum)",
+    "lat": 22.655,
+    "lon": 88.447
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Calcutta (Dum Dum)",
+    "lat": 22.655,
+    "lon": 88.447
+   },
+   "to": {
+    "name": "Akyab (aerodrome)",
+    "lat": 20.133,
+    "lon": 92.872
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Akyab (aerodrome)",
+    "lat": 20.133,
+    "lon": 92.872
+   },
+   "to": {
+    "name": "Rangoon (Mingaladon)",
+    "lat": 16.907,
+    "lon": 96.133
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Rangoon (Mingaladon)",
+    "lat": 16.907,
+    "lon": 96.133
+   },
+   "to": {
+    "name": "Bangkok (Don Muang)",
+    "lat": 13.913,
+    "lon": 100.607
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Bangkok (Don Muang)",
+    "lat": 13.913,
+    "lon": 100.607
+   },
+   "to": {
+    "name": "Penang (Bayan Lepas)",
+    "lat": 5.297,
+    "lon": 100.277
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta"
+  },
+  {
+   "from": {
+    "name": "Penang (Bayan Lepas)",
+    "lat": 5.297,
+    "lon": 100.277
+   },
+   "to": {
+    "name": "Singapore (Seletar)",
+    "lat": 1.417,
+    "lon": 103.868
+   },
+   "flight": "Indian Trans-Continental, AW Atalanta",
+   "note": "Change again: Qantas flies the last third, by day only"
+  },
+  {
+   "from": {
+    "name": "Singapore (Seletar)",
+    "lat": 1.417,
+    "lon": 103.868
+   },
+   "to": {
+    "name": "Batavia (Tjililitan)",
+    "lat": -6.266,
+    "lon": 106.891
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Batavia (Tjililitan)",
+    "lat": -6.266,
+    "lon": 106.891
+   },
+   "to": {
+    "name": "Sourabaya (Darmo)",
+    "lat": -7.307,
+    "lon": 112.715
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Sourabaya (Darmo)",
+    "lat": -7.307,
+    "lon": 112.715
+   },
+   "to": {
+    "name": "Rambang, Lombok",
+    "lat": -8.723,
+    "lon": 116.528
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Rambang, Lombok",
+    "lat": -8.723,
+    "lon": 116.528
+   },
+   "to": {
+    "name": "Koepang (Penfui)",
+    "lat": -10.171,
+    "lon": 123.671
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Koepang (Penfui)",
+    "lat": -10.171,
+    "lon": 123.671
+   },
+   "to": {
+    "name": "Darwin (Parap)",
+    "lat": -12.43,
+    "lon": 130.842
+   },
+   "flight": "Qantas Empire Airways, DH.86",
+   "note": "Australia, after crossing the Timor Sea"
+  },
+  {
+   "from": {
+    "name": "Darwin (Parap)",
+    "lat": -12.43,
+    "lon": 130.842
+   },
+   "to": {
+    "name": "Daly Waters",
+    "lat": -16.26,
+    "lon": 133.38
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Daly Waters",
+    "lat": -16.26,
+    "lon": 133.38
+   },
+   "to": {
+    "name": "Newcastle Waters",
+    "lat": -17.38,
+    "lon": 133.41
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Newcastle Waters",
+    "lat": -17.38,
+    "lon": 133.41
+   },
+   "to": {
+    "name": "Avon Downs",
+    "lat": -20.03,
+    "lon": 137.49
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Avon Downs",
+    "lat": -20.03,
+    "lon": 137.49
+   },
+   "to": {
+    "name": "Camooweal",
+    "lat": -19.92,
+    "lon": 138.12
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Camooweal",
+    "lat": -19.92,
+    "lon": 138.12
+   },
+   "to": {
+    "name": "Mount Isa",
+    "lat": -20.73,
+    "lon": 139.49
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Mount Isa",
+    "lat": -20.73,
+    "lon": 139.49
+   },
+   "to": {
+    "name": "Cloncurry",
+    "lat": -20.67,
+    "lon": 140.51
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Cloncurry",
+    "lat": -20.67,
+    "lon": 140.51
+   },
+   "to": {
+    "name": "Winton",
+    "lat": -22.36,
+    "lon": 143.08
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Winton",
+    "lat": -22.36,
+    "lon": 143.08
+   },
+   "to": {
+    "name": "Longreach",
+    "lat": -23.43,
+    "lon": 144.28
+   },
+   "flight": "Qantas Empire Airways, DH.86",
+   "note": "Qantas's early base: its 1920s hangar is now a museum"
+  },
+  {
+   "from": {
+    "name": "Longreach",
+    "lat": -23.43,
+    "lon": 144.28
+   },
+   "to": {
+    "name": "Blackall",
+    "lat": -24.43,
+    "lon": 145.43
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Blackall",
+    "lat": -24.43,
+    "lon": 145.43
+   },
+   "to": {
+    "name": "Charleville",
+    "lat": -26.41,
+    "lon": 146.26
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Charleville",
+    "lat": -26.41,
+    "lon": 146.26
+   },
+   "to": {
+    "name": "Roma",
+    "lat": -26.55,
+    "lon": 148.78
+   },
+   "flight": "Qantas Empire Airways, DH.86"
+  },
+  {
+   "from": {
+    "name": "Roma",
+    "lat": -26.55,
+    "lon": 148.78
+   },
+   "to": {
+    "name": "Brisbane (Archerfield)",
+    "lat": -27.57,
+    "lon": 153.008
+   },
+   "flight": "Qantas Empire Airways, DH.86",
+   "note": "End of the line in 1937, 12 days after leaving London"
+  },
+  {
+   "from": {
+    "name": "Brisbane (Archerfield)",
+    "lat": -27.57,
+    "lon": 153.008
+   },
+   "to": {
+    "name": "Sydney (Mascot)",
+    "lat": -33.95,
+    "lon": 151.18
+   },
+   "flight": "Connecting flight",
+   "note": "Sydney"
+  },
+  {
+   "from": {
+    "name": "Sydney (Mascot)",
+    "lat": -33.95,
+    "lon": 151.18
+   },
+   "to": {
+    "name": "London Heathrow",
+    "lat": 51.47,
+    "lon": -0.454
+   },
+   "flight": "Qantas A350-1000ULR (planned)",
+   "note": "From October 2027: the way back non-stop, in about 20–22 hours"
+  }
+ ],
+ "show": {
+  "intro": false,
+  "summary": false,
+  "counter": false
+ }
+}

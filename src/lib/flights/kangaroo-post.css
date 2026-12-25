@@ -1,0 +1,123 @@
+/* Demo post: globe pinned on the left, text on the right; globe on top on phones. */
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060a12; --fg: #e8eef8; --muted: #8b9bb4; --accent: #e8561f;
+  --line: rgba(255, 255, 255, 0.1);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef2f7; --fg: #142033; --muted: #5b6b82; --accent: var(--tz-accent-text);
+  --line: rgba(20, 32, 51, 0.12);
+}
+
+/* The 1940s look: paper and ink, to match the vintage globe. */
+.vintage, .vintage[data-theme="dark"] {
+  --bg: #16120d; --fg: #f1e6cf; --muted: #b9a888; --accent: #e2604a;
+  --line: rgba(241, 230, 207, 0.14);
+}
+.vintage[data-theme="light"] {
+  --bg: #efe6d2; --fg: #2b1d10; --muted: #6b5640; --accent: #a8221c;
+  --tz-accent-text: #a5360b; /* the site header and share panel on this darker paper */
+  --line: rgba(43, 29, 16, 0.18);
+}
+
+/* `html:root` and `:root body`, here and below: more specific than site.css, so these win whichever stylesheet
+   loads last. The dev server briefly re-adds site.css on its own, which made the page flash white. */
+html:root, :root body { margin: 0; background: var(--bg); color: var(--fg); }
+:root body { font: 18px/1.6 Georgia, "Iowan Old Style", serif; -webkit-font-smoothing: antialiased; }
+figcaption { font-family: var(--tz-font, system-ui, sans-serif); }
+/* Section headings in italic semi-bold serif, like the place names on the globe. */
+h2 { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; font-weight: 600; text-wrap: balance; }
+
+
+.prose { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+header.prose { padding-top: 12vh; padding-bottom: 8vh; }
+/* title and opener in the site's own fonts (site.css), as on the story's card */
+header.prose h1 { font: 700 clamp(40px, 5.6vw, 64px)/1.02 var(--tz-head, system-ui, sans-serif); margin: 8px 0 20px; text-wrap: balance; }
+.lede { font-family: var(--tz-serif, Georgia, serif); font-size: clamp(20px, 2.2vw, 23px); line-height: 1.5; color: var(--muted); }
+footer.prose { padding-top: 6vh; padding-bottom: 20vh; }
+
+/* ---- the scrollytelling section ---- */
+.scrolly { position: relative; display: grid; grid-template-columns: 55% 45%; }
+.scrolly-globe {
+  /* pinned just below the site's sticky header (--tz-header-h) */
+  position: sticky; top: var(--tz-header-h, 0px);
+  width: 100%; height: calc(100vh - var(--tz-header-h, 0px)); height: calc(100svh - var(--tz-header-h, 0px));
+  display: block;
+}
+/* The canvas spans both columns: the globe is centred on the left and runs on under the text,
+   which sits on a panel that fades in from the left and lets about 30% of the globe show through. */
+.scrolly-globe { grid-column: 1 / -1; grid-row: 1; align-self: start; }
+.scrolly-globe[hidden] { display: none; }
+/* in the globe's place when it couldn't be loaded */
+.scrolly-failed {
+  grid-column: 1; grid-row: 1; align-self: start;
+  position: sticky; top: 40vh; padding: 0 24px;
+  text-align: center; color: var(--muted); font: 16px/1.5 var(--tz-font, system-ui, sans-serif);
+}
+.scrolly-failed p { margin: 0 auto 12px; max-width: 34ch; }
+.scrolly-failed button {
+  font: inherit; font-weight: 500; min-height: 44px; padding: 0 16px; cursor: pointer;
+  color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 8px;
+}
+.scrolly-failed button:hover { color: var(--accent); border-color: var(--accent); }
+.scrolly-text {
+  grid-column: 2; grid-row: 1; position: relative; z-index: 1;
+  padding: 0 6vw 0 4vw;
+  background: linear-gradient(to right,
+    transparent,
+    color-mix(in srgb, var(--bg) 70%, transparent) 4vw);
+}
+.scrolly-step {
+  box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 12vh 0;
+  max-width: 33em; /* about 75 characters a line, also on very wide screens */
+  opacity: 0.35; transition: opacity 0.4s ease;
+}
+.scrolly-step.is-active { opacity: 1; }
+.scrolly-step > :first-child { margin-top: 0; }
+.scrolly-step h2 { font-size: 22px; line-height: 1.3; color: var(--accent); margin: 0 0 8px; }
+.scrolly-step p { margin: 0 0 1em; }
+.scrolly-end { height: 70vh; }
+
+figure { margin: 0.5em 0 1.2em; }
+figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+sup.ref { font: 600 0.62em/0 var(--tz-font, system-ui, sans-serif); margin: 0 1px 0 1px; }
+sup.ref a { color: var(--accent); text-decoration: none; }
+.try { margin: 0 0 40px; }
+.sources-title { font-size: 19px; color: var(--accent); margin: 0 0 6px; }
+.sources { font: 14px/1.5 var(--tz-font, system-ui, sans-serif); color: var(--muted); padding-left: 1.6em; margin: 0 0 2em; }
+.sources li { scroll-margin-top: 30vh; }
+.sources li:target { color: var(--fg); }
+.sources a { color: inherit; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+figcaption a { color: inherit; }
+
+/* Phones: globe pinned to the top, text scrolling underneath. */
+/* (the same condition as mobile() in scrolly.js) */
+@media (max-width: 799px) { :root body { font-size: 17px; } }
+@media (max-width: 799px) and (min-height: 501px), (max-width: 639px) {
+  .scrolly { display: block; }
+  .scrolly-globe {
+    height: 33vh; height: 33svh; z-index: 2;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .scrolly-failed { position: static; padding: 24px 20px; }
+  .scrolly-text { padding: 0 20px; background: none; }
+  .scrolly-step { padding: 8vh 0; margin-left: auto; margin-right: auto; }
+  /* title and sources line up with the text */
+  .prose { max-width: calc(33em + 40px); padding-left: 20px; padding-right: 20px; }
+}
+
+/* Phones held sideways: side by side as on a wide screen, with more of the width for the text. */
+@media (min-width: 640px) and (max-width: 799px) and (max-height: 500px) {
+  .scrolly { grid-template-columns: 42% 58%; }
+  .scrolly-text { padding: 0 20px 0 28px; }
+}
+
+/* the site header takes this story's background, a shade darker */
+html:root { --tz-page-bg: var(--bg); }
+/* ... and the share button and panel take its colours */
+html:root { --tz-page-ink: var(--fg); --tz-page-ink2: var(--muted); --tz-page-line: var(--line); --tz-page-card: color-mix(in srgb, var(--bg), var(--fg) 5%); }

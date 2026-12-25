@@ -1,0 +1,39 @@
+{
+  "name": "trailingzero",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/get-data.mjs",
+    "predev": "npm run data",
+    "dev": "vite dev",
+    "prebuild": "npm run data",
+    "build": "vite build",
+    "preview": "vite preview",
+    "precheck": "npm run data",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "precheck-links": "npm run data",
+    "check-links": "node scripts/check-links.mjs",
+    "preview:static": "python3 -m http.server 4175 --bind 127.0.0.1 --directory build"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/three": "^0.188.0",
+    "simple-icons": "^16.40.0",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "three": "^0.188.0"
+  }
+}

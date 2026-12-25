@@ -1,0 +1,49 @@
+# Builds the site and publishes it on GitHub Pages after every push to main, with the football data from trailingzero-data.
+# After a correction to past seasons, run it by hand (Actions > Deploy > Run workflow); new results need no build.
+# Once, in the repository's Settings > Pages: set Source to "GitHub Actions".
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DATA_DIR: trailingzero-data # read by scripts/get-data.mjs
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7 # the football data
+        with:
+          repository: ${{ github.repository_owner }}/trailingzero-data
+          path: trailingzero-data
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run check-links
+      - id: where
+        uses: actions/configure-pages@v6
+      - run: npm run build
+        env:
+          # "/trailingzero" at <account>.github.io/trailingzero/, empty with an own domain (run this workflow again after adding one)
+          BASE_PATH: ${{ steps.where.outputs.base_path }}
+          # this season's results, updated by the trailingzero-dataprep repository (src/lib/football/live.ts)
+          VITE_LIVE_RESULTS_URL: https://raw.githubusercontent.com/${{ github.repository_owner }}/trailingzero-data/main/football/current-season.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+      - id: pages
+        uses: actions/deploy-pages@v5

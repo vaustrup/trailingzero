@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml">
+<script>
+  // Light/dark theme, applied before first paint.
+  // The visitor's choice ("light" or "dark") is saved in localStorage "theme"; without one ("auto"),
+  // the system setting decides. <html data-theme> always holds the theme in effect, so every page's CSS
+  // and script (charts, the globe) only has to read that one attribute; <html data-theme-choice> holds
+  // auto, light or dark, for the header's theme button.
+  // An embed with ?theme=light|dark in its address keeps that theme.
+  (function () {
+    var root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+    var fixed = new URLSearchParams(location.search).get('theme');
+    if (fixed === 'light' || fixed === 'dark') { root.dataset.theme = fixed; return; }
+    function choice() { try { var t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
+    function apply() { var c = choice(); root.dataset.themeChoice = c || 'auto'; root.dataset.theme = c || (dark.matches ? 'dark' : 'light'); }
+    apply();
+    dark.addEventListener('change', apply);
+    addEventListener('storage', function (e) { if (e.key === 'theme') apply(); }); // a change made in another tab
+    window.tzApplyTheme = apply;
+  })();
+</script>
+<script>
+  // The logo animation plays on the first page of a visit only: later pages in the same tab get
+  // <html data-logo-played>, which stops it (site.css) before anything is drawn.
+  try {
+    if (sessionStorage.getItem('tz-logo-played')) document.documentElement.dataset.logoPlayed = '';
+    else sessionStorage.setItem('tz-logo-played', '1');
+  } catch (e) {}
+</script>
+%sveltekit.head%
+</head>
+<!-- data-sveltekit-reload: links load pages in full. Some pages run plain-JS apps (the globe) that
+     aren't built to be torn down, and each page loads only its own stylesheets. -->
+<body data-sveltekit-reload>
+<div style="display: contents">%sveltekit.body%</div>
+</body>
+</html>

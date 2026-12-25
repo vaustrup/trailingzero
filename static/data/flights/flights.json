@@ -1,0 +1,20 @@
+{
+  "title": "Example journey",
+  "flights": [
+    {"date": "2023-04-02", "from": "LHR", "to": "KEF", "flight": "FI451"},
+    {"date": "2023-04-06", "from": "KEF", "to": "JFK", "flight": "FI615"},
+    {"date": "2023-04-12", "from": "JFK", "to": "LAX", "flight": "AA1"},
+    {"date": "2023-04-20", "from": "LAX", "to": "HNL", "flight": "HA11"},
+    {"date": "2023-04-28", "from": "HNL", "to": "SYD", "flight": "QF4", "note": "Crossed the date line, lost a day."},
+    {"date": "2023-05-08", "from": "SYD", "to": {"code": "LDH", "name": "Lord Howe Island", "country": "AU", "lat": -31.5383, "lon": 159.077}, "flight": "QF2210", "note": "Not in the airport file: coordinates given inline."},
+    {"date": "2023-05-12", "from": "LDH", "to": "SYD", "flight": "QF2211"},
+    {"date": "2023-05-15", "from": "SYD", "to": "SIN", "flight": "SQ222"},
+    {"date": "2023-05-19", "from": "SIN", "to": "DXB", "flight": "EK353"},
+    {"date": "2023-05-21", "from": "DXB", "to": "LHR", "flight": "EK29"},
+    {"date": "2024-02-14", "from": "LHR", "to": "ZRH", "flight": "LX317"},
+    {"date": "2024-02-18", "from": "ZRH", "to": "LHR", "flight": "LX332"},
+    {"date": "2024-07-05", "from": "LHR", "to": "GLA", "flight": "BA1474"},
+    {"date": "2024-07-06", "from": "GLA", "to": {"code": "BRR", "name": "Barra (beach runway)", "country": "GB", "lat": 57.0228, "lon": -7.4431}, "flight": "LM451", "note": "Landing on the beach at low tide."},
+    {"date": "2024-07-10", "from": "BRR", "to": "GLA", "flight": "LM452"}
+  ]
+}

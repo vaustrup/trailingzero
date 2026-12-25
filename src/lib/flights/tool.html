@@ -1,0 +1,160 @@
+<!-- The flight globe tool's markup (from flight-globe/index.html); main.js fills it in. -->
+  <canvas id="globe" role="img" aria-label="Globe showing flight routes"></canvas>
+
+  <div class="toolbar">
+
+    <button id="edit-open" type="button" aria-label="Edit flights">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+      <span>Edit</span>
+    </button>
+    <!-- the site's share button and panel (Share.svelte), mounted here by the page -->
+    <span id="share-slot"></span>
+    <button id="export-open" type="button" aria-label="Export as video or GIF" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+      <span>Export</span>
+    </button>
+    <button id="to-top" type="button" class="is-hidden" aria-label="Jump to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+      <span>Jump to top</span>
+    </button>
+  </div>
+
+  <dialog id="editor" aria-labelledby="ed-heading">
+    <form method="dialog" class="editor">
+      <header>
+        <h2 id="ed-heading">Your flights</h2>
+        <button value="close" class="ed-close" aria-label="Close">×</button>
+      </header>
+      <label>Title (optional)
+        <input id="ed-title" type="text" maxlength="80" placeholder="e.g. Sam's travels" autocomplete="off" />
+      </label>
+      <label>Style
+        <select id="ed-style">
+          <option value="default">Default</option>
+          <option value="modern">Modern</option>
+          <option value="vintage">Vintage</option>
+        </select>
+      </label>
+
+      <div class="ed-bar">
+        <span id="ed-count" class="ed-count"></span>
+        <button type="button" id="ed-add" class="ed-small">+ Add flight</button>
+        <button type="button" id="ed-import" class="ed-small">Import file…</button>
+        <input type="file" id="ed-file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden />
+        <button type="button" id="ed-mode" class="ed-small ed-link">Edit as JSON</button>
+        <button type="button" id="ed-clear" class="ed-small ed-link">Clear all</button>
+      </div>
+      <div id="ed-import-info" class="ed-info" aria-live="polite"></div>
+
+      <div id="ed-list-view">
+        <ol id="ed-list" class="fl-list"></ol>
+        <p id="ed-empty" class="ed-help">No flights yet. Add one, or import an export from myFlightradar24, OpenFlights, Flighty or another flight log (CSV).</p>
+      </div>
+
+      <div id="ed-json-view" hidden>
+        <label>Journey (JSON)
+          <textarea id="ed-json" spellcheck="false" autocomplete="off" rows="16"></textarea>
+        </label>
+        <p class="ed-help">
+          One entry per flight, e.g. <code>{"date": "2024-02-14", "from": "LHR", "to": "ZRH", "flight": "LX317"}</code>.
+          For an airport without a code, use <code>{"name": "…", "lat": 57.02, "lon": -7.44}</code>.
+        </p>
+      </div>
+
+      <p id="ed-error" class="ed-error" role="alert"></p>
+      <div class="ed-actions">
+        <!-- sharing is the toolbar's Share button, once the flights are shown -->
+        <button type="button" id="ed-show" class="primary">Show on globe</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="fl-form-tpl">
+    <div class="fl-form">
+      <div class="fl-grid">
+        <label>Date <input type="date" name="date" /></label>
+        <label>Flight number <input type="text" name="flight" placeholder="e.g. BA117" autocomplete="off" /></label>
+        <label class="fl-airport">From
+          <input type="text" name="from" placeholder="Code, city or airport" autocomplete="off" role="combobox" aria-label="From" aria-expanded="false" aria-autocomplete="list" aria-controls="fl-from-list" aria-describedby="fl-from-picked" />
+          <span class="fl-picked" id="fl-from-picked"></span>
+          <ul class="fl-suggest" id="fl-from-list" role="listbox" aria-label="Airports" hidden></ul>
+        </label>
+        <label class="fl-airport">To
+          <input type="text" name="to" placeholder="Code, city or airport" autocomplete="off" role="combobox" aria-label="To" aria-expanded="false" aria-autocomplete="list" aria-controls="fl-to-list" aria-describedby="fl-to-picked" />
+          <span class="fl-picked" id="fl-to-picked"></span>
+          <ul class="fl-suggest" id="fl-to-list" role="listbox" aria-label="Airports" hidden></ul>
+        </label>
+        <fieldset class="fl-custom" data-for="from" hidden>
+          <legend>Departure airport not in the list: where is it?</legend>
+          <label>Name <input type="text" name="from-name" /></label>
+          <label>Latitude <input type="number" name="from-lat" step="any" min="-90" max="90" placeholder="57.02" /></label>
+          <label>Longitude <input type="number" name="from-lon" step="any" min="-180" max="180" placeholder="-7.44" /></label>
+        </fieldset>
+        <fieldset class="fl-custom" data-for="to" hidden>
+          <legend>Arrival airport not in the list: where is it?</legend>
+          <label>Name <input type="text" name="to-name" /></label>
+          <label>Latitude <input type="number" name="to-lat" step="any" min="-90" max="90" placeholder="57.02" /></label>
+          <label>Longitude <input type="number" name="to-lon" step="any" min="-180" max="180" placeholder="-7.44" /></label>
+        </fieldset>
+        <label>Airline <input type="text" name="airline" placeholder="optional" autocomplete="off" /></label>
+        <label>Distance in km <input type="number" name="km" min="0" max="99999" step="1" placeholder="automatic" /></label>
+        <label class="fl-wide">Note <span class="fl-note-count"></span>
+          <input type="text" name="note" placeholder="optional, shown next to the flight" autocomplete="off" />
+        </label>
+      </div>
+      <p class="fl-error ed-error" role="alert"></p>
+      <div class="ed-actions">
+        <button type="button" data-act="cancel">Cancel</button>
+        <button type="button" data-act="save" class="primary">Save flight</button>
+      </div>
+    </div>
+  </template>
+
+  <dialog id="exporter" aria-labelledby="ex-heading">
+    <form method="dialog" class="editor">
+      <header>
+        <h2 id="ex-heading">Export as video or GIF</h2>
+        <button value="close" class="ed-close" aria-label="Close">×</button>
+      </header>
+      <div class="ex-row">
+        <label>Format
+          <select id="ex-format">
+            <option value="mp4">MP4 video</option>
+            <option value="gif">GIF</option>
+          </select>
+        </label>
+        <label>Shape
+          <select id="ex-shape">
+            <option value="square">Square</option>
+            <option value="portrait">Portrait (stories)</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </label>
+        <label>Speed
+          <select id="ex-speed">
+            <option value="0.5">Very fast: 0.5 s per flight</option>
+            <option value="1.5">Fast: 1.5 s per flight</option>
+            <option value="2.5" selected>Normal: 2.5 s per flight</option>
+            <option value="4">Slow: 4 s per flight</option>
+          </select>
+        </label>
+      </div>
+      <p class="ed-help">Exports the flights on the globe, in the current style and light/dark theme.</p>
+      <div class="ed-actions">
+        <span id="ex-estimate" class="ex-estimate"></span>
+        <button type="button" id="ex-start" class="primary">Export</button>
+      </div>
+      <progress id="ex-progress" max="1" value="0" hidden></progress>
+      <p id="ex-status" class="ex-status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div id="hud" class="is-waiting" hidden>
+    <div class="hud-km"><span id="hud-km">0</span> km</div>
+    <div class="hud-count" id="hud-count"></div>
+  </div>
+
+  <div id="problems" hidden></div>
+  <div id="status" role="status">Loading…</div>
+
+  <main id="story"></main>

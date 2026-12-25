@@ -1,0 +1,164 @@
+/* Styles for the goals chart (GoalsScatter and its pages). Site-wide styles: src/lib/site/site.css */
+/* VOICE: a newspaper sports desk's season-review graphic, plain and exact.
+   IDEA: the end-of-season league table, re-drawn as a map of attack vs defence.
+   PICTURE: one large scatter, every team-season since 1992, champions and the relegated marked.
+   COLOUR and TYPE: the site's sheet (--tz-bg), black ink, blue marks, yellow champions/promoted, red relegated, dark green highlights; Barlow Condensed titles, Barlow body.
+   LAYOUT: modest title and finding, filter row, the chart filling the screen */
+:root{
+ --bg:var(--tz-bg);--plane:light-dark(#efefed,#1f1f21);--ink:var(--tz-ink);--ink2:light-dark(#666666,#9c9c9c);
+ --grid:light-dark(#e7e7e7,#2c2d2c);--axis:light-dark(#c2c2c2,#474747);
+ --mark:light-dark(#257de0,#338ced);--rel:light-dark(#dc3c3d,#eb6263);--up:light-dark(#b88100,#f2c230);--pin:light-dark(#2aa84a,#4fc46e);--hov:light-dark(#3ccf5e,#5cdc7c);--now:light-dark(#191919,#efefef);
+ --ring:var(--tz-bg);
+ --tip:light-dark(#ffffff,#222322);--tipb:light-dark(rgba(11,11,11,.14),rgba(255,255,255,.14));--focus:light-dark(#191919,#efefef)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:0 0 14px}
+.controls.pick{margin-bottom:10px}
+label.f,div.f{display:grid;gap:4px;font-size:13px;color:var(--ink2)}
+#team{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--axis);border-radius:8px;min-height:44px;padding:0 40px 0 12px;width:260px;max-width:100%}
+#team::placeholder{color:var(--ink2)}
+.cbx{position:relative;max-width:100%}
+.clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:6px;background:none;color:var(--ink2);font-size:20px;line-height:1;cursor:pointer}
+.clr:hover{color:var(--tz-accent-text);background:var(--plane)}
+#teamOpts{position:absolute;z-index:5;top:calc(100% + 4px);left:0;width:100%;min-width:240px;max-height:300px;overflow-y:auto;margin:0;padding:4px;list-style:none;
+ background:var(--tip);border:1px solid var(--tipb);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:15px;color:var(--ink)}
+#teamOpts li{padding:9px 10px;border-radius:6px;cursor:pointer}
+#teamOpts li[aria-selected=true]{background:var(--plane)}
+#teamOpts li b{font-weight:700}
+#teamOpts li small{display:block;font-size:12px;color:var(--ink2)}
+#teamOpts li.none{color:var(--ink2);cursor:default}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--axis);border-radius:8px;min-height:44px;padding:0 34px 0 12px;
+ appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);
+ background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;max-width:100%}
+select:focus-visible,input:focus-visible,button.reset:focus-visible,svg:focus-visible,.legend button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button.reset{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink2);text-decoration:underline;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--ink2);margin:0 0 6px}
+.legend button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:14px;color:var(--ink2);background:none;border:1px solid var(--grid);border-radius:999px;min-height:36px;padding:0 14px 0 11px;cursor:pointer}
+.legend button:hover{border-color:var(--tz-accent-text);color:var(--tz-accent-text)}
+.legend button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.legend svg{width:14px;height:14px;overflow:visible}
+.legend button[data-k=cur] svg path{fill:var(--now)}
+.legend button[data-k=cur][aria-pressed=true]{border-color:var(--ink);font-weight:500}
+.legend button[data-k=cur][aria-pressed=false]{color:var(--ink2)}.legend button[data-k=cur][aria-pressed=false] svg{opacity:.35}
+.fig{position:relative;height:clamp(380px,64vh,680px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-x pan-y;cursor:crosshair}
+.fig>svg.can-pan{cursor:grab}.fig>svg.panning{cursor:grabbing}
+.zoom{position:absolute;top:12px;right:14px;display:flex;gap:4px}
+.zoom button{font:inherit;font-size:18px;line-height:1;min-width:34px;height:34px;padding:0 10px;border:1px solid var(--grid);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.zoom button.txt{font-size:14px}
+.zoom button:hover:not(:disabled){border-color:var(--tz-accent-text);color:var(--tz-accent-text)}
+.zoom button:disabled{color:var(--axis);cursor:default}
+.zoom button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.hint.club{margin:0 0 12px;max-width:66ch}
+.hint.club button{font:inherit;color:var(--ink);background:none;border:0;padding:4px 0;margin-left:8px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.hint.club button:hover{color:var(--tz-accent-text)}
+svg text{font-family:Barlow,system-ui,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--tipb);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35;
+ box-shadow:0 6px 20px rgba(0,0,0,.12);min-width:190px;max-width:260px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip .x{margin-top:6px;color:var(--ink2);font-size:13px}
+.tip.multi{max-width:min(400px,calc(100% - 8px));min-width:0}
+.tip .mt{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%}
+.tip .mt th{position:static;font-weight:500;color:var(--ink2);text-align:right;padding:0 0 4px 10px;border-bottom:1px solid var(--grid);background:none}
+.tip .mt th:first-child{text-align:left;padding-left:0}
+.tip .mt td{padding:5px 0 5px 10px;text-align:right;vertical-align:top;border-bottom:1px solid var(--grid);white-space:nowrap;font-weight:600}
+.tip .mt td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:120px}
+.tip .mt tr:last-child td{border-bottom:0}
+.tip .mt tr.cur td{background:var(--plane)}
+.tip .mt .tm{display:flex;gap:6px;align-items:flex-start}.tip .mt .tm svg{width:12px;height:12px;flex:none;margin-top:3px;overflow:visible}
+.tip .pg{display:block;font-size:11px;font-weight:400;color:var(--ink2)}
+@media(max-width:600px){.controls{gap:10px}.controls label.f{flex:1 1 140px}select,#team{width:100%}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+.tip .mt tr:has(+ tr.note) td{border-bottom:0;padding-bottom:2px}
+.tip .mt tr.note td{white-space:normal;text-align:left;font-weight:400;font-size:12px;color:var(--ink2);padding:0 0 6px 18px}
+.pins path,.pins circle{stroke:var(--ring);stroke-width:1.5}
+.lbls text{font-size:12px;font-weight:600;fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
+/* season range slider: two native range inputs stacked on one track; only the thumbs take the pointer */
+.rngf{display:flex;align-items:center;gap:10px;width:340px;max-width:100%}
+.rngf .rng{flex:1}
+.rngf .yr{font-size:13px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rng{position:relative;height:44px;--t:16px}
+.rng .trk,.rng .sel{position:absolute;top:50%;height:2px;margin-top:-1px;border-radius:1px}
+.rng .trk{left:0;right:0;background:var(--grid)}
+.rng .sel{left:calc(var(--t)/2 + var(--a)*(100% - var(--t)));right:calc(var(--t)/2 + (1 - var(--b))*(100% - var(--t)));background:var(--ink2)}
+.rng input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;appearance:none;-webkit-appearance:none;pointer-events:none}
+.rng input::-webkit-slider-runnable-track{background:none;border:0}
+.rng input::-moz-range-track{background:none;border:0}
+.rng input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:var(--t);height:var(--t);border-radius:50%;background:var(--bg);border:1.5px solid var(--ink2);box-shadow:0 1px 2px rgba(0,0,0,.12);cursor:grab}
+.rng input::-moz-range-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink2);cursor:grab}
+.rng input:focus-visible{outline:none}
+.rng input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--focus);outline-offset:2px}
+.rng input:focus-visible::-moz-range-thumb{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:600px){
+ /* phones: Country | League on one row, the slider, Team | Season, then the links and chips */
+ .rngf{width:100%}
+ .controls.pick{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px}
+ .controls>div.f,.controls>label.f{flex:1 1 140px}
+ .controls .reset{min-height:32px;padding:0 4px}
+ .legend{gap:6px}.legend button{min-height:32px;padding:0 10px 0 9px;font-size:13px;gap:5px}
+}
+.rng input.top{z-index:1}
+/* charts with only some features (embeds, blog posts) */
+.fig>svg.nozoom{touch-action:auto}
+.legend.static{list-style:none;margin:0 0 6px;padding:0}
+.legend.static li{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-right:14px}
+.hint a{color:var(--ink2)}
+/* /embed/<league>: the chart fills the frame */
+.embed{padding:8px 10px 4px}
+.embed .fig{height:calc(100vh - 76px);min-height:260px}
+.embed .hint{margin-top:4px;font-size:12px}
+/* a chart inside a story (GoalsChart) */
+.post-chart{margin:12px 0 20px}
+.post-chart .fig{height:var(--h,520px)}
+.post-chart .loading{height:var(--h,520px);display:grid;place-items:center;color:var(--ink2);background:var(--plane);border-radius:8px}
+/* hover in the site's ember, like every other link and button */
+button.reset:hover,.hint a:hover{color:var(--tz-accent-text)}
+/* the hover highlight and the tooltip sit in their own compositing layers over the chart, so hovering repaints
+   only them and never the ~2,600 marks underneath */
+.fig>.hov{position:absolute;left:0;top:0;pointer-events:none;overflow:hidden;will-change:transform}
+/* the tooltip also sits above the zoom, share and download buttons (but below the share dialog and team list) */
+.tip{will-change:transform;z-index:4}
+/* the list for a spot several team-seasons share (click there): the tooltip's look, but it takes clicks,
+   shows every row and scrolls when long */
+.tip.pick{opacity:1;pointer-events:auto;z-index:5;transition:none;max-height:min(360px,calc(100% - 8px));overflow:auto;padding-right:30px}
+.tip.pick .mt td:first-child{min-width:150px}
+.tip.pick label{display:flex;align-items:flex-start;gap:6px;cursor:pointer}
+.tip.pick label.all{align-items:center;font-weight:600;color:var(--ink);white-space:nowrap}
+.tip.pick input[type=checkbox]{margin:2px 0 0;width:15px;height:15px;flex:none;accent-color:var(--pin);cursor:pointer}
+.tip.pick label.all input{margin:0}
+.tip.pick .close{position:absolute;top:4px;right:4px;width:26px;height:26px;border:0;background:none;color:var(--ink2);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.tip.pick .close:hover{color:var(--tz-accent-text)}
+.lbls text.drag{pointer-events:auto;cursor:grab}
+svg.moving-label,svg.moving-label .lbls text.drag{cursor:grabbing}
+.lbls .lead,.lbls .lead-halo{fill:none;stroke-linecap:round;pointer-events:none}
+.lbls .lead{stroke:var(--ink);stroke-width:1.8px}
+.lbls .lead-halo{stroke:var(--bg);stroke-width:4.5px}
+
+/* phones: the share and download buttons get their own row above the chart, so they don't cover any marks */
+@media(max-width:600px){
+ .fig:has(>.zoom .tz-share){margin-top:56px}
+ .fig:has(>.zoom .tz-share)>.zoom{top:-50px;right:0}
+ .embed .fig:has(>.zoom .tz-share){height:calc(100vh - 132px)}
+ /* the share panel lines up with the chart's right edge: from the button's it would run off the screen */
+ .zoom .tz-share{position:static}
+}
+/* fingers instead of a mouse: larger things to tap (see also the end of site.css) */
+@media(pointer:coarse){
+ .clr{width:44px;height:44px;right:0}
+ #teamOpts li{padding:12px 10px}
+ .controls .reset{min-height:44px}
+ .legend button{min-height:44px}
+ .zoom button{min-width:44px;height:44px;padding:0 12px}
+ .hint.club button{min-height:44px}
+ /* the thumbs look a little larger, and can be grabbed anywhere within 44px */
+ .rng{--t:44px}
+ .rng .trk{left:12px;right:12px}
+ .rng input::-webkit-slider-thumb{border:0;box-shadow:none;background:radial-gradient(circle,var(--bg) 9px,var(--ink2) 9.5px 11px,transparent 11.5px)}
+ .rng input::-moz-range-thumb{width:44px;height:44px;border:0;background:radial-gradient(circle,var(--bg) 9px,var(--ink2) 9.5px 11px,transparent 11.5px)}
+ .rng input:focus-visible::-webkit-slider-thumb{outline-offset:-8px}
+ .rng input:focus-visible::-moz-range-thumb{outline-offset:-8px}
+ .tip.pick{padding-right:14px}
+ .tip.pick thead th:last-child{padding-right:34px}
+ .tip.pick label{min-height:44px}
+ .tip.pick input[type=checkbox]{width:20px;height:20px}
+ .tip.pick .close{top:0;right:0;width:44px;height:44px}
+}

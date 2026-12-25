@@ -1,0 +1,251 @@
+/* trailingzero: site-wide styles (header, footer, lists, page headings).
+   Colours: the brand's ink #111113 and ember #E8561F on a plain near-white (near-black in dark mode).
+   <html data-theme> always holds the theme in effect (see app.html), and color-scheme makes light-dark()
+   pick the matching value. Site variables are prefixed --tz- so that stories and tools can keep their own
+   --bg, --ink etc.
+   The logo's ember dot (the "decimal point" before the zero) is the site's marker: it sits before section
+   titles, ends page titles, and marks the current page and what's under the pointer. */
+/* Stand-ins while the site's fonts load: fonts most computers have, scaled to the same width and height as the
+   real ones, so lines don't re-wrap when those arrive. */
+@font-face{font-family:"Barlow Stand-in";src:local("Arial");size-adjust:96.2%;ascent-override:104%;descent-override:20.8%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Stand-in";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:75.9%;ascent-override:131.8%;descent-override:26.4%;line-gap-override:0%}
+@font-face{font-family:"Newsreader Stand-in";src:local("Georgia");size-adjust:92%;ascent-override:80.4%;descent-override:28.3%;line-gap-override:0%}
+:root{color-scheme:light dark;
+ --tz-bg:light-dark(#fcfcfb,#121213);--tz-ink:light-dark(#111113,#eeeeef);--tz-ink2:light-dark(#595a5c,#a3a3a6);
+ --tz-line:light-dark(#dcdcda,#2e2e31);--tz-card:light-dark(#ffffff,#1b1b1d);--tz-accent:#e8561f;
+ --tz-accent-text:light-dark(#b63c0d,#e8561f); /* ember for text: darker on light pages, so small text reaches 4.5:1 (WCAG AA) */
+ --tz-focus:light-dark(#111113,#eeeeef);
+ --tz-font:Barlow,"Barlow Stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;--tz-head:"Barlow Condensed","Barlow Condensed Stand-in",system-ui,sans-serif;
+ --tz-serif:"Newsreader Variable","Newsreader Stand-in",Georgia,"Iowan Old Style",serif; /* story text and intros; titles are in --tz-head */
+ /* the header: the page's own background (--tz-page-bg, which pages with their own colours set), a
+    shade darker: --tz-shade of black mixed in, more in dark mode so the step stays visible */
+ --tz-page-bg:var(--tz-bg);--tz-shade:5%;
+ --tz-measure:620px; /* the column of a story: about 75 characters of 20px serif */
+ --tz-max:1240px;--tz-header-h:64px;--tz-pad:max(4vw,16px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--tz-shade:28%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--tz-header-h)} /* links to #anchors land below the sticky header */
+body{background:var(--tz-bg)}
+/* header and footer: the page's own background, a shade darker */
+.tz-header,.tz-footer{background:color-mix(in srgb,var(--tz-page-bg),#000 var(--tz-shade))}
+body{margin:0;color:var(--tz-ink);font:16px/1.55 var(--tz-font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* even-width digits everywhere, so dates, scores and figures line up like a scoreboard. !important because
+   the `font:` shorthand, used in many rules here and in the tools, resets it on each element otherwise. */
+*,::before,::after{font-variant-numeric:tabular-nums!important}
+a{color:inherit}
+/* no lone last words in running text */
+p,li,figcaption{text-wrap:pretty}
+/* Hover: every link and button on the site lights up in ember (--tz-accent-text, the shade for text;
+   --tz-accent is for the dots, the logo, picture frames and large headlines). */
+/* (`html a` so it also wins over link rules that set their own colour, like .tz-section-head a;
+   rules that must keep their colour on hover, below, are more specific still) */
+html a:hover{color:var(--tz-accent-text)}
+/* except the logo and the footer's name, which keep their two colours */
+.tz-home:hover,.tz-footer-name:hover{color:var(--tz-ink)}
+:focus-visible{outline:2px solid var(--tz-focus);outline-offset:2px}
+.tz-sr-only{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tz-wrap{max-width:var(--tz-max);margin:0 auto;padding:0 var(--tz-pad)}
+.tz-skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--tz-card);color:var(--tz-ink);padding:8px 12px;border-radius:8px}
+.tz-skip:focus{left:8px}
+
+/* ---- header: the same on every page. Its fonts and colours are set here in full, so a story's own
+   stylesheet (e.g. a serif body) can't change it. */
+.tz-header{position:sticky;top:0;z-index:20;color:var(--tz-ink);border-bottom:1px solid var(--tz-line);font:16px/1.4 var(--tz-font)}
+/* full width: the logo at the window's left edge, the theme button at its right */
+.tz-header-in{display:flex;align-items:center;gap:clamp(14px,3vw,32px);height:var(--tz-header-h);padding:0 clamp(16px,2vw,28px)}
+.tz-home{display:flex;align-items:center;color:var(--tz-ink);text-decoration:none;flex:none}
+.tz-logo{height:36px;width:auto;display:block}
+/* the logo animation (Logo.svelte) only on the first page of a visit: see app.html */
+:root[data-logo-played] .tz-logo *{animation:none!important}
+:root[data-logo-played] .tz-logo .tzl-draw{stroke-dashoffset:0!important}
+.tz-header nav{display:flex;gap:clamp(14px,2.6vw,28px);margin-right:auto}
+/* the current section and the one under the pointer get the ember dot below them */
+.tz-header nav a{position:relative;font:600 17px/1 var(--tz-font);text-decoration:none;color:var(--tz-ink2);padding:10px 0}
+.tz-header nav a::after{content:"";position:absolute;left:50%;bottom:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--tz-accent);opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s}
+.tz-header nav a:hover::after,.tz-header nav a[aria-current=page]::after{opacity:1;transform:none}
+.tz-header nav a:hover{color:var(--tz-accent-text)}
+.tz-header nav a[aria-current=page]{color:var(--tz-ink)}
+.tz-header nav a[aria-current=page]:hover{color:var(--tz-accent-text)}
+.tz-theme{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--tz-line);border-radius:8px;background:transparent;color:var(--tz-ink);cursor:pointer}
+.tz-theme:hover{border-color:var(--tz-accent-text);color:var(--tz-accent-text)}
+.tz-theme svg{width:18px;height:18px;display:none}
+/* the icon for the current choice (set before first paint by app.html) */
+:root:not([data-theme-choice=light]):not([data-theme-choice=dark]) .tz-theme .i-auto,
+:root[data-theme-choice=light] .tz-theme .i-light,:root[data-theme-choice=dark] .tz-theme .i-dark{display:block}
+@media(max-width:600px){
+ :root{--tz-header-h:56px}
+ .tz-logo{height:30px}
+}
+
+/* ---- footer */
+.tz-footer{position:relative;z-index:20;color:var(--tz-ink2);border-top:1px solid var(--tz-line);font:15px/1.5 var(--tz-font);margin-top:72px}
+.tz-footer-in{display:flex;flex-wrap:wrap;gap:24px 56px;padding-top:32px;padding-bottom:40px}
+.tz-footer-in>div{margin-right:auto}
+.tz-footer p{margin:4px 0 0}
+.tz-footer-name{font:700 20px/1 var(--tz-head);color:var(--tz-ink);text-decoration:none}
+.tz-zero{color:var(--tz-accent)} /* as in the logo */
+.tz-footer nav{display:grid;gap:6px;align-content:start}
+.tz-footer nav a{text-decoration:none}.tz-footer nav a:hover{color:var(--tz-accent-text)}
+
+/* ---- page headings */
+.tz-page{padding-top:clamp(24px,4vw,48px)}
+/* on pages shorter than the window the footer still sits at the bottom */
+body:has(main.tz-page){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body:has(main.tz-page) #main{flex:1 0 auto}
+.tz-page h1{font:700 clamp(38px,5.6vw,64px)/1 var(--tz-head);margin:0 0 10px;text-wrap:balance}
+/* page titles end in the ember dot: "Stories." */
+.tz-page h1::after{content:"";display:inline-block;width:.2em;height:.2em;margin-left:.06em;border-radius:50%;background:var(--tz-accent)}
+.tz-lede{margin:0;max-width:62ch;color:var(--tz-ink2);font-size:18px}
+.tz-section{margin-top:clamp(40px,6vw,72px)}
+h1+.tz-section{margin-top:0}
+.tz-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}
+.tz-section-head h2{font:700 26px/1.1 var(--tz-head);margin:0}
+/* section titles end in the ember dot, like page titles: "Latest Stories." */
+.tz-section-head h2::after{content:"";display:inline-block;width:.2em;height:.2em;margin-left:.06em;border-radius:50%;background:var(--tz-accent)}
+.tz-section-head a{font-size:15px;color:var(--tz-ink2)}
+
+/* ---- story lists: no boxes. A lead story with a large picture, the rest as
+   rows between thin rules, like a newspaper's front page.
+   Only the picture and the title are links, so the text can be selected and copied. */
+.tz-meta{margin:0;font-size:15px;font-weight:500;color:var(--tz-ink2)}
+.tz-meta a{text-decoration:none}
+.tz-dates{display:flex;flex-wrap:wrap;gap:2px 16px;margin:14px 0 0;font-size:13px;color:var(--tz-ink2)}
+
+.tz-lead{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tz-lead-img img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+/* titles are condensed everywhere; a story's intro and text are set in the serif */
+.tz-lead h3{font:700 clamp(36px,4.3vw,54px)/1.02 var(--tz-head);margin:10px 0 14px;text-wrap:balance}
+.tz-lead h3 a,.tz-row :is(h2,h3) a,.tz-exhibit :is(h2,h3) a{text-decoration:none}
+.tz-lead-summary{margin:0;font:400 20px/1.5 var(--tz-serif);color:var(--tz-ink2);max-width:46ch}
+.tz-lead h3 a:hover,.tz-row :is(h2,h3) a:hover,.tz-exhibit :is(h2,h3) a:hover,.tz-lead-img:hover+div h3 a,.tz-row:has(.tz-row-img:hover) :is(h2,h3) a,.tz-exhibit-img:hover~:is(h2,h3) a{color:var(--tz-accent)}
+@media(max-width:760px){
+ .tz-lead{grid-template-columns:1fr;gap:18px}
+}
+
+.tz-rows{border-bottom:1px solid var(--tz-line)}
+.tz-rows.tz-after-lead,.tz-rows.tz-after-title{margin-top:clamp(28px,4vw,44px)}
+.tz-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding:22px 0;border-top:1px solid var(--tz-line)}
+.tz-row :is(h2,h3){font:700 clamp(26px,2.6vw,32px)/1.08 var(--tz-head);margin:6px 0 8px;text-wrap:balance}
+.tz-row :is(h2,h3):first-child{margin-top:0}
+.tz-row-summary{margin:0;font:400 17.5px/1.5 var(--tz-serif);color:var(--tz-ink2);max-width:56ch}
+.tz-row img{display:block;width:clamp(180px,33vw,360px);aspect-ratio:3/2;object-fit:cover}
+@media(max-width:600px){.tz-row{grid-template-columns:1fr}.tz-row-img{grid-row:1}.tz-row img{width:100%;aspect-ratio:16/9}}
+
+/* ---- tools: shown as exhibits, a large screenshot with a caption underneath */
+.tz-exhibits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,48px) clamp(24px,3vw,40px)}
+.tz-exhibits.tz-after-title{margin-top:clamp(28px,4vw,44px)}
+.tz-exhibit{position:relative}
+.tz-exhibit-img{display:block;border:1px solid var(--tz-line);transition:border-color .15s}
+.tz-exhibit-img:hover,.tz-exhibit:has(:is(h2,h3) a:hover) .tz-exhibit-img{border-color:var(--tz-accent)}
+.tz-exhibit-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+:root[data-theme=dark] .tz-img-light,:root:not([data-theme=dark]) .tz-img-dark{display:none}
+.tz-exhibit .tz-meta{margin-top:14px}
+.tz-exhibit :is(h2,h3){font:700 26px/1.1 var(--tz-head);margin:4px 0 6px}
+.tz-exhibit .tz-exhibit-img+:is(h2,h3){margin-top:14px}
+.tz-exhibit p.tz-caption{margin:0;color:var(--tz-ink2);max-width:60ch}
+
+/* ---- category links above a list: plain words, the current one marked with the ember dot
+   below it, as in the header */
+.tz-cats{display:flex;flex-wrap:wrap;gap:6px 26px;margin:18px 0 30px;font-size:16px}
+.tz-cats a{position:relative;text-decoration:none;color:var(--tz-ink2);padding:4px 0 10px}
+.tz-cats a::after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--tz-accent);opacity:0;transform:scale(.4);transition:opacity .15s,transform .15s}
+.tz-cats a:hover::after,.tz-cats a[aria-current=page]::after{opacity:1;transform:none}
+.tz-cats a[aria-current=page]{color:var(--tz-ink);font-weight:600}
+.tz-cats a[aria-current=page]:hover{color:var(--tz-accent-text)}
+
+/* ---- tool pages: a title row above the tool */
+.tz-tool-head{padding-top:clamp(18px,2.5vw,32px)}
+.tz-crumbs{font-size:14px;color:var(--tz-ink2);margin:0 0 6px}
+.tz-crumbs a{text-decoration:none}.tz-crumbs a:hover{color:var(--tz-accent-text)}
+.tz-tool-head h1{font:700 clamp(28px,4vw,42px)/1.05 var(--tz-head);margin:0 0 6px;text-wrap:balance}
+.tz-tool-head p{margin:0;color:var(--tz-ink2);max-width:62ch}
+
+/* ---- share button and panel (Share.svelte), the same in stories and tools. Set in full here so a tool's or
+   story's own styles can't change it. Colours: the page's own where it sets them (--tz-page-ink, -ink2, -line,
+   -card and -bg, e.g. the Kangaroo story's sepia), else the site's. */
+.tz-share{position:relative;display:inline-flex}
+.tz-share-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:min(440px,calc(100vw - 28px));display:grid;gap:10px;
+ padding:14px 14px 12px;background:var(--tz-page-card,var(--tz-card));color:var(--tz-page-ink,var(--tz-ink));border:1px solid var(--tz-page-line,var(--tz-line));border-radius:10px;
+ box-shadow:0 8px 24px rgba(0,0,0,.16);font:14px/1.4 var(--tz-font);text-align:left}
+.tz-share-panel.right{left:auto;right:0}
+.tz-share-panel .f{display:grid;gap:6px;color:var(--tz-page-ink2,var(--tz-ink2));font-size:13px;font-weight:500}
+.tz-share-panel label.f{padding-right:18px}
+.tz-share-panel .row{display:flex;gap:6px}
+.tz-share-panel input{flex:1;font:13px ui-monospace,Menlo,monospace;color:var(--tz-page-ink,var(--tz-ink));background:var(--tz-page-bg);border:1px solid var(--tz-page-line,var(--tz-line));border-radius:6px;min-height:34px;padding:0 8px}
+.tz-share-panel .row button,.tz-share-panel .soc a,.tz-share-panel .soc button{font:inherit;font-size:13px;color:var(--tz-page-ink,var(--tz-ink));background:var(--tz-page-bg);border:1px solid var(--tz-page-line,var(--tz-line));cursor:pointer;margin:0;box-shadow:none}
+.tz-share-panel .row button{min-width:64px;border-radius:6px;padding:0 10px}
+.tz-share-panel .said{margin:0;font-size:13px}
+.tz-share-panel .soc{display:flex;flex-wrap:wrap;gap:6px}
+.tz-share-panel .soc a,.tz-share-panel .soc button{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:999px;padding:5px 11px;height:auto;width:auto}
+.tz-share-panel .soc svg{width:16px;height:16px;flex:none}
+html .tz-share-panel .row button:hover,html .tz-share-panel .soc a:hover,html .tz-share-panel .soc button:hover{border-color:var(--tz-accent-text);color:var(--tz-accent-text)}
+.tz-share-panel :focus-visible{outline:2px solid var(--tz-focus);outline-offset:2px}
+.tz-share-panel .close{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--tz-page-ink2,var(--tz-ink2));font-size:18px;line-height:1;cursor:pointer;width:28px;height:28px;padding:0}
+.tz-share-panel .close:hover{color:var(--tz-accent-text)}
+/* in a story: a plain text button under the opener */
+.tz-story-share{margin-top:18px}
+.tz-story-share>.tz-share>button{display:inline-flex;align-items:center;gap:7px;font:500 15px/1 var(--tz-font);color:var(--tz-page-ink2,var(--tz-ink2));background:none;border:1px solid var(--tz-page-line,var(--tz-line));border-radius:999px;padding:8px 14px;cursor:pointer}
+.tz-story-share>.tz-share>button:hover{color:var(--tz-accent-text);border-color:var(--tz-accent-text)}
+.tz-story-share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+
+/* ---- articles: stories told in text, charts and tables (e.g. /stories/goal-average/) ----
+   <article class="tz-article"><header>h1, .tz-lede-serif, share</header><section><h2/><p/>…<figure/></section></article>
+   Text, charts, tables and photos share one readable column. */
+.tz-article{max-width:1040px;margin:0 auto;padding:clamp(24px,4vw,48px) var(--tz-pad) 0}
+.tz-article>header,.tz-article>section>:not(figure),.tz-article>footer,.tz-article .post-chart>.hint{max-width:var(--tz-measure);margin-left:auto;margin-right:auto}
+.tz-article h1{font:700 clamp(40px,5.6vw,64px)/1.02 var(--tz-head);margin:0 0 18px;text-wrap:balance}
+.tz-article .tz-lede-serif{font:400 clamp(20px,2.2vw,23px)/1.5 var(--tz-serif);color:var(--tz-ink2);margin:0}
+.tz-article section{margin-top:clamp(40px,5vw,64px)}
+.tz-article h2{font:700 clamp(28px,3.1vw,36px)/1.1 var(--tz-head);margin:0 0 14px;text-wrap:balance}
+.tz-article h2::after{content:"";display:inline-block;width:.2em;height:.2em;margin-left:.08em;border-radius:50%;background:var(--tz-accent)}
+.tz-article section>p,.tz-article>footer p{font:400 20px/1.6 var(--tz-serif);margin-top:0;margin-bottom:1em}
+.tz-article figure{max-width:var(--tz-measure);margin:28px auto}
+.tz-photos>div{display:flex;gap:16px}
+.tz-photos img{display:block;width:100%;height:auto;min-width:0;border-radius:4px}
+.tz-photos img:nth-child(1){flex:0.634 1 0}
+.tz-photos img:nth-child(2){flex:1.268 1 0}
+.tz-photos-even img:nth-child(n){flex:1 1 0}
+@media (max-width:560px){.tz-photos>div{flex-direction:column}}
+@media (max-width:600px){.tz-article section>p{font-size:19px}}
+.tz-cards>div{display:flex;gap:16px;justify-content:center}
+.tz-cards img{display:block;height:clamp(200px,40vw,280px);width:auto;border-radius:4px}
+.tz-article figcaption{max-width:var(--tz-measure);padding-right:8%;margin:10px auto 0;font:14px/1.5 var(--tz-font);color:var(--tz-ink2)}
+.tz-article figcaption b{color:var(--tz-ink);font-weight:600}
+.tz-article>footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--tz-line)}
+.tz-article>footer p{font:14px/1.55 var(--tz-font);color:var(--tz-ink2)}
+/* citations in articles: <sup class="ref"><a href="#src-N">[N]</a></sup> and <ol class="sources"> */
+.tz-article sup.ref{font:600 .62em/0 var(--tz-font);margin:0 1px}
+.tz-article sup.ref a{color:var(--tz-accent-text);text-decoration:none}
+.tz-article .sources-title{font:600 15px/1.3 var(--tz-font);color:var(--tz-ink);margin:0 0 6px}
+.tz-article .sources{font:14px/1.5 var(--tz-font);color:var(--tz-ink2);padding-left:1.6em;margin:0 0 1.5em}
+.tz-article .sources li{scroll-margin-top:30vh}
+.tz-article .sources li:target{color:var(--tz-ink)}
+.tz-article .sources a{color:inherit}
+
+/* ---- fingers instead of a mouse: everything to tap is at least 44px high, and text fields use 16px text
+   (iPhones zoom the page in when a field with smaller text is tapped) */
+@media(pointer:coarse){
+ .tz-home{min-height:44px}
+ .tz-header nav{gap:clamp(4px,2vw,20px)}
+ .tz-header nav a{display:flex;align-items:center;min-height:44px;padding:0 6px}
+ .tz-header nav a::after{bottom:4px}
+ .tz-theme{width:44px;height:44px}
+ .tz-footer-name{display:inline-flex;align-items:center;min-height:44px}
+ .tz-footer nav{gap:0}
+ .tz-footer nav a{display:flex;align-items:center;min-height:44px;min-width:88px}
+ .tz-cats{gap:0 22px;margin:10px 0 22px}
+ .tz-cats a{display:inline-flex;align-items:center;min-height:44px}
+ .tz-section-head a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+ /* short links in a line of text: a taller area to tap, without moving anything */
+ .tz-meta a,.tz-crumbs a{display:inline-block;padding:12px 0;margin:-12px 0}
+ sup.ref a{padding:12px 4px;margin:0 -3px}
+ .tz-story-share>.tz-share>button{min-height:44px;padding:0 18px}
+ .tz-share-panel input{font-size:16px;min-height:44px}
+ .tz-share-panel .row button{min-width:72px;min-height:44px;font-size:15px}
+ .tz-share-panel .soc{gap:8px}
+ .tz-share-panel .soc a,.tz-share-panel .soc button{min-height:44px;padding:0 14px;font-size:14px}
+ .tz-share-panel label.f{padding-right:36px}
+ .tz-share-panel .close{top:0;right:0;width:44px;height:44px}
+}
