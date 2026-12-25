@@ -1,0 +1,18 @@
+# Search engines and everyone else are welcome.
+User-agent: *
+Disallow:
+
+# Please don't use this site to train AI models.
+# The shared signal, then the crawlers and settings of single companies.
+User-agent: __usage_ai-training
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: MistralAI-Training
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: cohere-training-data-crawler
+Disallow: /
