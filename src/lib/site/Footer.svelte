@@ -11,6 +11,7 @@
     <nav aria-label="Footer">
       <a href={at('/stories/')}>Stories</a>
       <a href={at('/tools/')}>Tools</a>
+      <a href={at('/privacy/')}>Privacy</a>
     </nav>
   </div>
 </footer>

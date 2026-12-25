@@ -9,13 +9,17 @@
   // serif for story text and intros; variable weight and optical size (tighter, crisper at large sizes)
   import '@fontsource-variable/newsreader/opsz.css';
   import '#lib/site/site.css';
+  import { onMount } from 'svelte';
   import { page } from '$app/state';
+  import { countVisit } from '#lib/site/count.ts';
   import Header from '#lib/site/Header.svelte';
   import Footer from '#lib/site/Footer.svelte';
 
   let { children } = $props();
   // embeds (charts inside iframes on other sites) get no header or footer
   const bare = $derived(page.route.id?.startsWith('/embed') ?? false);
+  // links load pages in full, so this runs once per page
+  onMount(() => { if (!bare && page.status === 200) countVisit(); });
 </script>
 
 {#if bare}
