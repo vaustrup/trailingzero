@@ -12,6 +12,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { countVisit } from '#lib/site/count.ts';
+  import LinkPreview from '#lib/site/LinkPreview.svelte';
   import Header from '#lib/site/Header.svelte';
   import Footer from '#lib/site/Footer.svelte';
 
@@ -25,6 +26,7 @@
 {#if bare}
   {@render children()}
 {:else}
+  <LinkPreview />
   <a class="tz-skip" href="#main">Skip to content</a>
   <Header />
   <div id="main">{@render children()}</div>

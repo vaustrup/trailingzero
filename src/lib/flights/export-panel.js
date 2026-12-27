@@ -40,12 +40,12 @@ export function setupExport(journey, deps) {
   async function updateEstimate() {
     const m = await load().catch(() => null);
     if (!m) return;
-    const { seconds, mb } = m.estimate(flights.length, +speed.value, format.value, shape.value, globeTheme());
+    const { seconds, mb } = m.estimate(flights.length, +speed.value, format.value, shape.value, globeTheme(), mode);
     const size = mb < 1 ? "under 1 MB" : `roughly ${Math.round(mb)} MB`;
     estimateEl.textContent = `About ${fmtDuration(seconds)} long, ${size}`;
   }
 
-  let checkedMp4 = false;
+  let checkedMp4 = false, mode = "quality";
   openButton.hidden = false;
   openButton.addEventListener("click", async () => {
     if (!running) status.textContent = "";
@@ -54,7 +54,8 @@ export function setupExport(journey, deps) {
     if (!checkedMp4) {
       checkedMp4 = true;
       const m = await load().catch(() => null);
-      if (m && !(await m.mp4Supported())) {
+      mode = m ? await m.mp4Mode() : null;
+      if (m && !mode) {
         const opt = format.querySelector('option[value="mp4"]');
         opt.disabled = true;
         opt.textContent = "MP4 video (not supported in this browser)";

@@ -1,0 +1,23 @@
+/* For Sources.svelte: the numbers in a story's text and the list they lead to. */
+.tz-ref{font:600 .62em/0 var(--tz-font);margin:0 1px;white-space:nowrap}
+.tz-ref a{position:relative;color:var(--tz-accent-text);text-decoration:none}
+.tz-ref a::after{content:"";position:absolute;inset:50% -2px auto;height:26px;transform:translateY(-50%)} /* more to aim at */
+.tz-ref a:hover{text-decoration:underline}
+@media(pointer:coarse){.tz-ref a{padding:12px 4px;margin:0 -3px}}
+
+.tz-sources :is(ol,ul){font-size:14px;line-height:1.5}
+.tz-sources li{overflow-wrap:anywhere;scroll-margin-top:30vh}
+.tz-sources a{color:inherit}
+
+/* below an article: `div` makes these win over the article's own headings */
+div.tz-sources:where(:not(.wide)) h2{font:600 15px/1.3 var(--tz-font);color:var(--tz-ink);margin:0 0 6px}
+div.tz-sources h2::after{content:none}
+.tz-sources:where(:not(.wide)) ol{font-family:var(--tz-font);color:var(--tz-ink2);padding-left:1.6em;margin:0 0 1.5em}
+.tz-sources:where(:not(.wide)) li:target{color:var(--tz-ink)}
+
+/* below a scroll story */
+.tz-sources.wide{padding:40px 5vw 56px}
+.tz-sources.wide :is(ol,ul){columns:2;column-gap:48px;max-width:1100px;margin:0;padding-left:2em}
+.tz-sources.wide li{break-inside:avoid;margin:0 0 8px}
+.tz-sources.wide li:target{font-weight:600}
+@media(max-width:760px){.tz-sources.wide{padding:32px 16px 48px}.tz-sources.wide :is(ol,ul){columns:1}}

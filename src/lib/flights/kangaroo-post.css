@@ -83,14 +83,12 @@ footer.prose { padding-top: 6vh; padding-bottom: 20vh; }
 
 figure { margin: 0.5em 0 1.2em; }
 figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
-sup.ref { font: 600 0.62em/0 var(--tz-font, system-ui, sans-serif); margin: 0 1px 0 1px; }
-sup.ref a { color: var(--accent); text-decoration: none; }
 .try { margin: 0 0 40px; }
-.sources-title { font-size: 19px; color: var(--accent); margin: 0 0 6px; }
-.sources { font: 14px/1.5 var(--tz-font, system-ui, sans-serif); color: var(--muted); padding-left: 1.6em; margin: 0 0 2em; }
-.sources li { scroll-margin-top: 30vh; }
-.sources li:target { color: var(--fg); }
-.sources a { color: inherit; }
+/* the story's own colours for the numbers and the list of sources (src/lib/site/Sources.svelte) */
+.kangaroo .tz-ref a { color: var(--accent); }
+.kangaroo .tz-sources h2 { font: italic 600 19px/1.6 Georgia, "Iowan Old Style", serif; color: var(--accent); }
+.kangaroo .tz-sources ol { color: var(--muted); margin-bottom: 2em; }
+.kangaroo .tz-sources li:target { color: var(--fg); }
 figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 figcaption a { color: inherit; }
 

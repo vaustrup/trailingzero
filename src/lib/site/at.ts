@@ -3,4 +3,7 @@
 // The folder is BASE_PATH when the site is built (vite.config.ts). `npm run check-links` finds addresses without at().
 import { resolve } from '$app/paths';
 
+/** The site's final address, for the few places that need a full one (LinkPreview.svelte). */
+export const SITE = 'https://trailingzero.net';
+
 export const at = (path: `/${string}`): string => (resolve as (path: string) => string)(path.slice(1));

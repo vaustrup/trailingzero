@@ -27,6 +27,8 @@ for (const f of pages) {
     ...html.matchAll(/(?:location\.href\s*=\s*["']|content="\d+;\s*url=)(\/(?!\/)[^"']*)/g), // redirects
     ...[...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => [...m[1].matchAll(/(?:^|,\s*)(\/(?!\/)\S*)/g)])
   ].map((m) => m[1]);
+  // pictures for link previews are written with the site's final address
+  for (const [, path] of html.matchAll(/content="https:\/\/trailingzero\.net(\/[^"]*)"/g)) { count++; if (!existsSync(join(OUT, decodeURI(path)))) problems.add(`${f}: ${path} (link preview) doesn't exist`); }
   for (const url of found) {
     count++;
     const path = decodeURI(url.split(/[?#]/)[0]);

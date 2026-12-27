@@ -204,7 +204,7 @@ html, body {
   font-size: 14px;
   color: var(--fg);
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--muted) 80%, var(--bg));
   border-radius: 8px;
   padding: 8px 10px;
 }
@@ -240,7 +240,7 @@ html, body {
   font-size: 14px;
   color: var(--fg);
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--muted) 80%, var(--bg));
   border-radius: 8px;
   padding: 8px 34px 8px 10px;
   /* our own arrow: the browser's sits right against the edge */

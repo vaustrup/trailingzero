@@ -103,9 +103,6 @@
 <svelte:head>
   <title>{meta.title} · trailingzero</title>
   <meta name="description" content={meta.summary}>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content={meta.title}>
-  <meta property="og:description" content={meta.summary}>
 </svelte:head>
 
 <header class="tz-wrap tz-tool-head">

@@ -21,6 +21,8 @@ export type StoryMeta = {
   image?: `/${string}`;
   imageDark?: `/${string}`;
   imageAlt?: string;
+  /** Picture for link previews, if not `image`: a JPEG about 1200 × 630, which every service can show. */
+  preview?: `/${string}`;
 };
 export type ToolMeta = {
   title: string;
@@ -32,19 +34,21 @@ export type ToolMeta = {
   image?: `/${string}`;
   imageDark?: `/${string}`;
   imageAlt?: string;
+  /** Picture for link previews, if not `image`: a JPEG about 1200 × 630, which every service can show. */
+  preview?: `/${string}`;
   /** Order within its category, lowest first (default 100). */
   order?: number;
 };
 
-type Pictures = { image?: string; imageDark?: string };
+type Pictures = { image?: string; imageDark?: string; preview?: string };
 export type Story = Omit<StoryMeta, keyof Pictures> & Pictures & { slug: string; url: string; cat: Category };
 export type Tool = Omit<ToolMeta, keyof Pictures> & Pictures & { slug: string; url: string; category: string; cat: Category };
 
 const storyFiles = import.meta.glob<StoryMeta>('/src/routes/stories/*/meta.ts', { eager: true, import: 'meta' });
 const toolFiles = import.meta.glob<ToolMeta>('/src/routes/tools/*/*/meta.ts', { eager: true, import: 'meta' });
 
-/** The card's pictures, with the site's folder in front. */
-const pictures = (m: StoryMeta | ToolMeta): Pictures => ({ image: m.image && at(m.image), imageDark: m.imageDark && at(m.imageDark) });
+/** The card's pictures, with the site's folder in front; the preview's goes behind the full address instead. */
+const pictures = (m: StoryMeta | ToolMeta): Pictures => ({ image: m.image && at(m.image), imageDark: m.imageDark && at(m.imageDark), preview: m.preview ?? m.image });
 
 function cat(slug: string, where: string): Category {
   const c = categoryBySlug(slug);

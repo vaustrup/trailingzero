@@ -10,3 +10,6 @@ shared journeys and the edit panel; the example journey's airports come from `ex
 
 The edit panel's Style menu switches between the site's own colours (the default), a modern
 blue look and the story's vintage one (`style.js`); the choice is in the address (`?style=vintage`), so share links keep it.
+
+Videos and GIFs have the site's logo in the bottom right corner (`src/lib/video/logo.ts`). The logo and the encoding
+(`src/lib/video/encode.js`) are shared with the map tool, Place by place.

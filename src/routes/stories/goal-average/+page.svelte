@@ -2,12 +2,13 @@
   Goal average (goals scored ÷ goals conceded), the Football League's tiebreak until 1976, and the four
   titles and promotions where it and goal difference would have picked different clubs.
   Charts are the goals tool with fixed views.
-  Citations follow the post style: <sup class="ref"> before the full stop, linking to <ol class="sources">.
+  Numbers for the sources go before the full stop, with ref() from Sources.svelte.
 -->
 <script lang="ts">
   import { at } from '#lib/site/at.ts';
   import GoalsChart from '#lib/football/GoalsChart.svelte';
   import Share from '#lib/site/Share.svelte';
+  import Sources, { ref } from '#lib/site/Sources.svelte';
   import { meta } from './meta';
 
   const TOP = 'england/premier-league', SECOND = 'england/championship';
@@ -31,22 +32,22 @@
     <p>
       In one of the closest title races in the history of English football, Arsenal and Liverpool finished the 1988/89
       season level on points. Arsenal led the table for much of the season and were at one stage 11 points
-      clear, but Liverpool caught up after a poor start<sup class="ref"><a href="#src-1">[1]</a></sup>. Under the rules introduced in 1976, the first tiebreaker was goal difference,
+      clear, but Liverpool caught up after a poor start{@render ref([1])}. Under the rules introduced in 1976, the first tiebreaker was goal difference,
       but they were level on that too. In the end, Arsenal were crowned champions because they had scored more
-      goals<sup class="ref"><a href="#src-1">[1]</a></sup>. It was the first time these rules decided the
+      goals{@render ref([1])}. It was the first time these rules decided the
       English champions, because from its first season in 1888 until 1976 the Football League used goal
       average, the number of goals a team scored divided by the number it conceded, to separate teams level
-      on points<sup class="ref"><a href="#src-2">[2]</a></sup>.
+      on points{@render ref([2])}.
     </p>
     <p>
       The rule favoured teams that conceded little over teams that scored a lot. A team with 60 scored and
       30 conceded has an average of 2.0, whereas a team with 42 scored and 20 conceded has 2.1 and ranks
       higher, even though it scored 18 fewer goals and its goal difference of +22 is worse than +30. In 1969, Arsenal's chairman,
       Denis Hill-Wood, campaigned to replace it with goal difference, which subtracts goals
-      conceded from goals scored<sup class="ref"><a href="#src-2">[2]</a></sup>. Not only does this reward
+      conceded from goals scored{@render ref([2])}. Not only does this reward
       attacking play, but it's arguably also more intuitive for arithmetically challenged football fans. FIFA started using goal difference
-      at the 1970 World Cup<sup class="ref"><a href="#src-3">[3]</a></sup>, and the Football League followed suit in
-      the 1976/77 season<sup class="ref"><a href="#src-4">[4]</a></sup>.
+      at the 1970 World Cup{@render ref([3])}, and the Football League followed suit in
+      the 1976/77 season{@render ref([4])}.
     </p>
     <p>
       In the top two divisions, goal average separated teams level on points at a title, promotion or
@@ -73,9 +74,9 @@
       a goal-bound Cardiff header on the line with his hand. The usual penalty taker, Jack Evans, had missed
       several in the previous months, so Len Davies stepped up. He had scored 23 league goals that season,
       more than anyone else at the club, but it was the first penalty of his senior career, and the goalkeeper
-      saved his weak shot comfortably<sup class="ref"><a href="#src-5">[5]</a></sup>. The game ended 0–0.
+      saved his weak shot comfortably{@render ref([5])}. The game ended 0–0.
       Huddersfield in the meantime beat Nottingham Forest 3–0, giving them exactly the goals that they needed
-      to edge out Cardiff for the trophy<sup class="ref"><a href="#src-5">[5]</a></sup>.
+      to edge out Cardiff for the trophy{@render ref([5])}.
     </p>
     <p>
       It was the first of three league titles in a row for Huddersfield, who also won in 1924/25 and 1925/26.
@@ -113,7 +114,7 @@
       Derby met Leicester City at the Baseball Ground on 3 May 1924, the last day of the season. Derby knew
       they had to win 5–0 to go up. When they went 4–0 up after 65 minutes, promotion was within touching
       distance, but the fifth goal, which would have raised their average to 1.810, never
-      came<sup class="ref"><a href="#src-6">[6]</a></sup>. Bury finished fourth in the First Division two
+      came{@render ref([6])}. Bury finished fourth in the First Division two
       years later, their best league finish ever, but went down in 1929 and have not played in the top flight
       since. Derby finished third again a year later and finally won promotion in 1926.
     </p>
@@ -147,12 +148,12 @@
     <p>
       On the last day of the season, 7 May 1927, City beat Bradford City, who were already relegated and had
       nothing to play for, 8–0 at Maine Road in front of 49,384
-      people<sup class="ref"><a href="#src-7">[7]</a></sup>.
+      people{@render ref([7])}.
       Portsmouth's home game against Preston North End at Fratton Park had kicked off 15 minutes later.
-      Preston took an early lead, but Portsmouth fought back to go 4–1 up<sup class="ref"><a href="#src-8">[8]</a></sup>.
-      As the game entered its final minutes, Portsmouth knew they needed one more goal<sup class="ref"><a href="#src-3">[3]</a></sup>.
+      Preston took an early lead, but Portsmouth fought back to go 4–1 up{@render ref([8])}.
+      As the game entered its final minutes, Portsmouth knew they needed one more goal{@render ref([3])}.
       Willie Haines, who scored 40 league goals that season, made it 5–1 with his fourth
-      goal of the game<sup class="ref"><a href="#src-8">[8]</a><a href="#src-9">[9]</a></sup>.
+      goal of the game{@render ref([8, 9])}.
       City won the Second Division a year later. Nine years on from that they were champions of England for the
       first time, before being relegated the following season.
     </p>
@@ -178,9 +179,9 @@
       them, the two Sheffield clubs finished second and third on 52 points, with Southampton also on 52 in
       fourth. The two clubs had been rivals since 1889, when United were formed to play at Bramall
       Lane after Wednesday left the ground in a dispute over rent. Each won its home derby that season, in
-      front of 55,555 at Hillsborough and 51,644 at Bramall Lane<sup class="ref"><a href="#src-10">[10]</a></sup>. Both Sheffield clubs had a goal difference of +19. United had scored one more, so would have gone up
+      front of 55,555 at Hillsborough and 51,644 at Bramall Lane{@render ref([10])}. Both Sheffield clubs had a goal difference of +19. United had scored one more, so would have gone up
       under today's rules, but at the time lost out on promotion to their city rivals by 0.008 of a goal, with a
-      goal average of 1.388 vs Wednesday's 1.396<sup class="ref"><a href="#src-11">[11]</a><a href="#src-12">[12]</a></sup>.
+      goal average of 1.388 vs Wednesday's 1.396{@render ref([11, 12])}.
     </p>
     <GoalsChart features="tooltip" league={SECOND} view="?season=1949-50&zoom=0.87,2.2,0.75,1.91&pin=1949-50:sheffield-wednesday,1949-50:sheffield-united,1949-50:southampton" height="440px">
       <b>Figure 4.</b> The Second Division in 1949/50. Sheffield Wednesday and Sheffield United have the same
@@ -190,11 +191,11 @@
 
     <p>
       Wednesday stumbled on the run-in and drew three of their last four games, while United made a late
-      charge<sup class="ref"><a href="#src-12">[12]</a></sup>. On the last day of the season, 6 May 1950, Wednesday played Tottenham at Hillsborough. The
-      champions had lost their previous four games, including a 2–1 defeat at Bramall Lane<sup class="ref"><a href="#src-13">[13]</a></sup>. Wednesday needed
+      charge{@render ref([12])}. On the last day of the season, 6 May 1950, Wednesday played Tottenham at Hillsborough. The
+      champions had lost their previous four games, including a 2–1 defeat at Bramall Lane{@render ref([13])}. Wednesday needed
       to win or draw 0–0. A defeat or a higher-scoring draw would have sent United up, and a 1–1 draw would
-      have left the two clubs level on points and goal average, forcing a play-off<sup class="ref"><a href="#src-3">[3]</a></sup>. In front of 50,777
-      people, the game ended 0–0<sup class="ref"><a href="#src-13">[13]</a></sup>.
+      have left the two clubs level on points and goal average, forcing a play-off{@render ref([3])}. In front of 50,777
+      people, the game ended 0–0{@render ref([13])}.
     </p>
 
     <p>
@@ -211,15 +212,15 @@
       Liverpool went into the last match of the 1988/89 season three points ahead of Arsenal, who they hosted
       at Anfield on 26 May 1989. The game marked the end of a season of joy and grief for Liverpool. Six days earlier they had beaten their local
       rivals Everton in the FA Cup final, but their thoughts were still with the 97 people who died as a
-      result of the Hillsborough disaster at their semi-final against Nottingham Forest on 15 April 1989<sup class="ref"><a href="#src-1">[1]</a><a href="#src-14">[14]</a></sup>. Liverpool's goal difference of +39 was four better than Arsenal's, so
+      result of the Hillsborough disaster at their semi-final against Nottingham Forest on 15 April 1989{@render ref([1, 14])}. Liverpool's goal difference of +39 was four better than Arsenal's, so
       Arsenal had to win by at least two
-      goals to claim their first league title in 18 years<sup class="ref"><a href="#src-1">[1]</a></sup>. Any other result, even a 1–0 defeat, would have given Liverpool the championship<sup class="ref"><a href="#src-1">[1]</a></sup>.
+      goals to claim their first league title in 18 years{@render ref([1])}. Any other result, even a 1–0 defeat, would have given Liverpool the championship{@render ref([1])}.
     </p>
 
     <p>
       When Alan Smith headed Arsenal in front after 53 minutes, the nerves set in, but Liverpool held on until
       stoppage time. Then Michael Thomas ran onto a flick-on from Smith, got past Steve Nicol and slipped the
-      ball past the goalkeeper, Bruce Grobbelaar, to make it 2–0<sup class="ref"><a href="#src-1">[1]</a></sup>. Both clubs finished on 76 points with a goal difference of +37. While Liverpool had by far the best
+      ball past the goalkeeper, Bruce Grobbelaar, to make it 2–0{@render ref([1])}. Both clubs finished on 76 points with a goal difference of +37. While Liverpool had by far the best
       defence that year, conceding only 28 goals, Arsenal clinched the title thanks to their attack, scoring
       73 goals, more than anyone else. Under the old rule used until 1976, however, Liverpool's goal average of 2.32
       would have been well ahead of Arsenal's 2.03, and they would have been champions.
@@ -234,8 +235,7 @@
   </section>
 
   <footer>
-    <p class="sources-title">Sources</p>
-    <ol class="sources">
+    <Sources>
       <li id="src-1"><a href="https://en.wikipedia.org/wiki/Liverpool_0%E2%80%932_Arsenal_(1989)">Liverpool 0–2 Arsenal (1989)</a>, Wikipedia.</li>
       <li id="src-2"><a href="https://beyondthelastman.com/2023/05/24/by-the-laws-of-averages-eight-decades-of-the-goal-average-rule/">By the Laws of Averages: Eight Decades of the Goal Average Rule</a>, Beyond the Last Man, 2023.</li>
       <li id="src-3"><a href="https://en.wikipedia.org/wiki/Goal_difference">Goal difference</a>, Wikipedia.</li>
@@ -250,7 +250,7 @@
       <li id="src-12"><a href="https://www.wsc.co.uk/?p=3457">Gary Howard looks back at the 1949-50 Division Two season</a>, When Saturday Comes.</li>
       <li id="src-13"><a href="https://en.wikipedia.org/wiki/1949%E2%80%9350_Tottenham_Hotspur_F.C._season">1949–50 Tottenham Hotspur F.C. season</a>, Wikipedia.</li>
       <li id="src-14"><a href="https://en.wikipedia.org/wiki/Hillsborough_disaster">Hillsborough disaster</a>, Wikipedia.</li>
-    </ol>
+    </Sources>
   </footer>
 </article>
 </main>

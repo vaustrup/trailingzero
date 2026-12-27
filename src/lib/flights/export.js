@@ -6,6 +6,8 @@
 import { createGlobe, THEMES } from "./globe.js";
 import { createStory } from "./story.js";
 import { summarize, yearSpan, fmtKm, count } from "./flights.js";
+import { bitrateMB, encode, MP4_FPS, mp4Mode as modeFor } from "../video/encode.js";
+import { loadLogo } from "../video/logo.ts";
 
 
 // Output sizes in pixels. GIF is kept small because GIF files grow very quickly with size.
@@ -25,15 +27,6 @@ function frameLayout(spec, W, H) {
   const bottom = 70 * u;
   return { u, pad, top, globeBox: { x: 0, y: top, w: W, h: H - top - bottom } };
 }
-const MP4_FPS = 30;
-// The globe is mostly flat colour, so a low bitrate looks clean: ~1.6 Mbit/s for 1080×1080.
-const MP4_BITS_PER_PIXEL = 0.045; // fallback when the browser can't encode at constant quality
-// Constant quality (H.264 quantizer; lower = better). Simple, still frames then cost almost
-// nothing, and moving frames get what they need: about a third of the size of a fixed bitrate.
-const MP4_QUANTIZER = 32;
-const MP4_KEYFRAME_S = 10;
-// GIF pixels that changed by at most this much (per colour channel) keep the previous frame's colour.
-const GIF_TOLERANCE = 4;
 const END_HOLD_S = 1.5;  // pause on the final overview
 
 // Timing for a speed. Very fast exports (under 1 s per flight) get a shorter intro and outro,
@@ -60,6 +53,9 @@ const overlayFor = (theme) => {
   return OVERLAY[theme] ?? { fg: t.labelText, muted: t.labelMuted, halo: t.labelHalo, font: t.font };
 };
 
+/** How this browser makes MP4 files: "quality", "bitrate", or null if it can't (see ../video/encode.js). */
+export const mp4Mode = () => modeFor(...SHAPES.portrait.mp4);
+
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
 // Rough file size per second per megapixel, measured on the sample journey (dark theme).
@@ -68,14 +64,14 @@ const MB_PER_MPX_SECOND = { mp4: 0.065, gif: 0.85 };
 const GRAIN_SIZE_FACTOR = 2.3;
 
 /** Length and rough file size of the result for N flights at `secondsPerFlight`. */
-export function estimate(N, secondsPerFlight, format, shape = "square", theme = "dark") {
+export function estimate(N, secondsPerFlight, format, shape = "square", theme = "dark", mode = "quality") {
   const tm = timing(secondsPerFlight);
   const seconds = tm.introS + N * secondsPerFlight + tm.outroS + END_HOLD_S;
   const fps = format === "gif" ? 1000 / tm.gifDelayMs : MP4_FPS;
   const [w, h] = (SHAPES[shape] ?? SHAPES.square)[format];
   // Twice the GIF frame rate costs roughly 1.6× per second (each frame changes less).
   const rate = format === "gif" && tm.gifDelayMs < 80 ? 1.6 : 1;
-  const mb = seconds * ((w * h) / 1e6) * MB_PER_MPX_SECOND[format] * rate * (THEMES[theme]?.grain ? GRAIN_SIZE_FACTOR : 1);
+  const mb = format === "mp4" && mode === "bitrate" ? seconds * bitrateMB(w, h) : seconds * ((w * h) / 1e6) * MB_PER_MPX_SECOND[format] * rate * (THEMES[theme]?.grain ? GRAIN_SIZE_FACTOR : 1);
   return { seconds, frames: Math.round(seconds * fps), mb };
 }
 
@@ -88,29 +84,6 @@ function storyAt(t, N, spf) {
   t -= N * spf;
   return { p: N + 1 + 0.999 * clamp01(t / outroS) };
 }
-
-// Picks an H.264 profile the browser can encode at this size.
-// Returns { codec, quantizer } (quantizer: constant quality is supported) or null.
-async function pickAvcCodec(width, height) {
-  if (typeof VideoEncoder === "undefined") return null;
-  const ok = async (config) => {
-    try { return (await VideoEncoder.isConfigSupported({ width, height, framerate: MP4_FPS, ...config })).supported; } catch { return false; }
-  };
-  for (const codec of ["avc1.640028", "avc1.4d0028", "avc1.42e028"]) {
-    if (await ok({ codec, bitrateMode: "quantizer" })) return { codec, quantizer: true };
-    if (await ok({ codec, bitrate: 8e6 })) return { codec, quantizer: false };
-  }
-  return null;
-}
-
-/** Whether this browser can make MP4 files (WebCodecs H.264 encoding). */
-export async function mp4Supported() {
-  return (await pickAvcCodec(...SHAPES.portrait.mp4)) !== null;
-}
-
-// Yields to the browser between frames without the heavy throttling setTimeout gets in background tabs.
-const yieldToBrowser = () =>
-  globalThis.scheduler?.yield ? scheduler.yield() : new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
 
 // ---------- text overlay ----------
 
@@ -134,8 +107,11 @@ function haloText(ctx, str, x, y, colors, u, color = colors.fg) {
   ctx.fillText(str, x, y);
 }
 
-function drawOverlay(ctx, W, H, lay, colors, journey, flights, summary, st, p, hudFrom, show) {
+function drawOverlay(ctx, W, H, lay, colors, journey, flights, summary, st, p, hudFrom, show, logo) {
   const { u, pad } = lay;
+  // the site's logo, bottom right; the texts at the bottom left keep clear of it
+  logo.draw(ctx, W - pad - logo.width, H - pad - logo.height);
+  const room = W - 2 * pad - logo.width - 16 * u;
   const font = colors.font ?? FONT;
   const N = flights.length;
   const title = journey.title || "";
@@ -170,10 +146,10 @@ function drawOverlay(ctx, W, H, lay, colors, journey, flights, summary, st, p, h
     ctx.globalAlpha = introAlpha;
     const heading = title || (span ? `Flights ${span}` : "Flights");
     const sub = show.summary ? `${count(N, "flight")}, ${count(summary.airports, "airport")}, ${fmtKm(summary.km)} km` : "";
-    fitFont(ctx, heading, 700, 34 * u, W - 2 * pad, font);
+    fitFont(ctx, heading, 700, 34 * u, room, font);
     haloText(ctx, heading, pad, H - pad - (sub ? 26 * u : 0), colors, u);
     if (sub) {
-      ctx.font = `500 ${15 * u}px ${font}`;
+      fitFont(ctx, sub, 500, 15 * u, room, font);
       haloText(ctx, sub, pad, H - pad, colors, u, colors.muted);
     }
     ctx.globalAlpha = 1;
@@ -188,9 +164,14 @@ function drawOverlay(ctx, W, H, lay, colors, journey, flights, summary, st, p, h
       count(summary.airports, "airport"),
       `${fmtKm(summary.km)} km`,
       `${(summary.km / 40075).toFixed(1)}× around the Earth`,
-    ].join(", ");
-    fitFont(ctx, stats, 600, 15 * u, W - 2 * pad, font);
-    haloText(ctx, stats, pad, H - pad, colors, u, colors.muted);
+    ];
+    ctx.font = `600 ${15 * u}px ${font}`;
+    // on one line, or on two if that is too long
+    const lines = ctx.measureText(stats.join(", ")).width <= room ? [stats.join(", ")] : [stats.slice(0, 2).join(", ") + ",", stats.slice(2).join(", ")];
+    lines.forEach((line, i) => {
+      fitFont(ctx, line, 600, 15 * u, room, font);
+      haloText(ctx, line, pad, H - pad - (lines.length - 1 - i) * 20 * u, colors, u, colors.muted);
+    });
   }
   ctx.restore();
 }
@@ -216,6 +197,7 @@ export async function exportJourney({ flights, journey, worlds, format, shape, t
   const summary = summarize(flights);
   const colors = overlayFor(theme);
   const ctx = globe.ctx;
+  const logo = await loadLogo({ height: 32 * lay.u, ink: colors.fg, halo: colors.halo });
 
   // Opening move: from the whole globe straight to the first departure in one continuous
   // zoom-and-pan. (The page zooms in, spins, then flies on as you scroll; played back as video
@@ -235,93 +217,10 @@ export async function exportJourney({ flights, journey, worlds, format, shape, t
     }
     const st = story.frameState(p, frac);
     globe.draw(view, st.arcs, st.airports, tm.flightLabels ? st.labels : [], lay.top);
-    drawOverlay(ctx, W, H, lay, colors, journey, flights, summary, st, p, story.firstAirportAt, show);
+    drawOverlay(ctx, W, H, lay, colors, journey, flights, summary, st, p, story.firstAirportAt, show, logo);
   }
 
-  const checkAbort = () => { if (signal?.aborted) throw new DOMException("Export cancelled", "AbortError"); };
   const { seconds } = estimate(N, secondsPerFlight, format);
+  return encode({ canvas, ctx, width: W, height: H, format, seconds, endHold: END_HOLD_S, gifDelayMs: tm.gifDelayMs, render, onProgress, signal });
 
-  if (format === "gif") {
-    const { GIFEncoder, quantize, applyPalette } = await import("./vendor/gifenc.js");
-    const moving = seconds - END_HOLD_S;
-    const total = Math.ceil((moving * 1000) / tm.gifDelayMs) + 1;
-    const gif = GIFEncoder();
-    // Each frame is held back one step: if the next frame is identical (the camera is holding
-    // still), its time is added to the held frame instead of storing the same picture again.
-    // Only pixels that visibly changed are stored; the rest are transparent ("keep what's there"),
-    // which compresses to almost nothing. Frames with no change at all just lengthen the previous
-    // frame. Each frame is held back one step so its delay can still grow.
-    let pending = null;
-    const flush = () => {
-      if (pending) gif.writeFrame(pending.index, W, H, { palette: pending.palette, delay: pending.delay, repeat: 0, transparent: true, transparentIndex: pending.transparentIndex, dispose: 1 });
-    };
-    const shown = new Int16Array(W * H * 3).fill(-999); // what the viewer currently sees
-    for (let i = 0; i < total; i++) {
-      checkAbort();
-      render(Math.min(moving, (i * tm.gifDelayMs) / 1000));
-      const { data } = ctx.getImageData(0, 0, W, H);
-      const palette = quantize(data, 255); // the 256th entry is "transparent"
-      const index = applyPalette(data, palette);
-      const T = palette.length;
-      let changed = 0;
-      for (let p = 0, q = 0; p < index.length; p++, q += 3) {
-        const c = palette[index[p]];
-        if (Math.abs(c[0] - shown[q]) > GIF_TOLERANCE || Math.abs(c[1] - shown[q + 1]) > GIF_TOLERANCE || Math.abs(c[2] - shown[q + 2]) > GIF_TOLERANCE) {
-          shown[q] = c[0]; shown[q + 1] = c[1]; shown[q + 2] = c[2];
-          changed++;
-        } else index[p] = T;
-      }
-      if (pending && changed === 0) pending.delay += tm.gifDelayMs;
-      else {
-        flush();
-        pending = { index, palette: [...palette, [0, 0, 0]], transparentIndex: T, delay: tm.gifDelayMs };
-      }
-      onProgress?.(i + 1, total);
-      await yieldToBrowser();
-    }
-    pending.delay += END_HOLD_S * 1000; // pause on the overview before looping
-    flush();
-    gif.finish();
-    return new Blob([gif.bytes()], { type: "image/gif" });
-  }
-
-  // MP4: WebCodecs H.264 + mp4-muxer
-  const picked = await pickAvcCodec(W, H);
-  if (!picked) throw new Error("This browser can't create MP4 videos. Try GIF, or a recent Chrome, Edge, Safari or Firefox.");
-  const { Muxer, ArrayBufferTarget } = await import("./vendor/mp4-muxer.js");
-  const muxer = new Muxer({
-    target: new ArrayBufferTarget(),
-    video: { codec: "avc", width: W, height: H, frameRate: MP4_FPS },
-    fastStart: "in-memory",
-  });
-  let encodeError = null;
-  const encoder = new VideoEncoder({
-    output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
-    error: (e) => { encodeError = e; },
-  });
-  const { codec, quantizer } = picked;
-  encoder.configure({
-    codec, width: W, height: H, framerate: MP4_FPS,
-    ...(quantizer ? { bitrateMode: "quantizer" } : { bitrate: Math.round(W * H * MP4_FPS * MP4_BITS_PER_PIXEL) }),
-  });
-  const total = Math.round(seconds * MP4_FPS);
-  try {
-    for (let i = 0; i < total; i++) {
-      checkAbort();
-      if (encodeError) throw encodeError;
-      render(i / MP4_FPS);
-      const frame = new VideoFrame(canvas, { timestamp: Math.round((i * 1e6) / MP4_FPS), duration: Math.round(1e6 / MP4_FPS) });
-      encoder.encode(frame, { keyFrame: i % (MP4_FPS * MP4_KEYFRAME_S) === 0, ...(quantizer ? { avc: { quantizer: MP4_QUANTIZER } } : {}) });
-      frame.close();
-      onProgress?.(i + 1, total);
-      if (encoder.encodeQueueSize > 6) await new Promise((r) => encoder.addEventListener("dequeue", r, { once: true }));
-      else await yieldToBrowser();
-    }
-    await encoder.flush();
-    if (encodeError) throw encodeError;
-  } finally {
-    if (encoder.state !== "closed") encoder.close();
-  }
-  muxer.finalize();
-  return new Blob([muxer.target.buffer], { type: "video/mp4" });
 }
