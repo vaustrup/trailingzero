@@ -40,6 +40,7 @@
   import firstLightTiny from '#lib/ball/first-light-tiny.webp?inline';
   import type { Pose, Tunnel } from '#lib/ball/tunnel.ts';
   import { meta } from './meta';
+  import Sources, { ref } from '#lib/site/Sources.svelte';
 
   type Key = { ball: BallId; kmh?: number; from?: number; yaw: number; pitch: number; half: number; ahead?: number; close?: number; row?: number; turn?: number };
   const front = { pitch: 0.06, half: 3.1 };
@@ -215,7 +216,6 @@
   <meta name="description" content={meta.summary}>
 </svelte:head>
 
-{#snippet ref(n: number[])}<sup class="ref">{#each n as i}<a href="#src-{i}">[{i}]</a>{/each}</sup>{/snippet}
 
 <!-- what the scene shows, for screen readers -->
 {#snippet pic(what: string)}<p class="tz-sr">Picture: {what}.</p>{/snippet}
@@ -440,8 +440,7 @@
 
   <footer>
     <p class="try">Try for yourself how the different footballs behave in the wind tunnel using <a href={at('/tools/sports/football-wind-tunnel/')}>the tool here</a>.</p>
-    <p class="sources-title">Sources</p>
-    <ol class="sources">
+    <Sources>
       <li id="src-1"><a href="https://www.wsc.co.uk/stories/hell-for-leather-mystery-surrounds-the-first-ever-world-cup-final-ball/">Hell for leather: mystery surrounds the first ever World Cup final ball</a>, Paul Brown, When Saturday Comes.</li>
       <li id="src-2"><a href="https://www.askasoccerreferee.com/the-five-pound-ball/">The five-pound ball</a>, Ask a Soccer Referee, 2010.</li>
       <li id="src-3"><a href="https://galerie.dpma.de/fussballundtechnik/en/technik/historiedesfussballs/neuzeit.html">Football and Technology: Developments in the early modern era</a>, German Patent and Trade Mark Office.</li>
@@ -462,7 +461,7 @@
       <li id="src-18"><a href="https://www.goal.com/en/news/diego-forlan-jabulani-match-ball-south-africa-2010/blt4f7cb6bed1d69a24">The story of Diego Forlan and the Jabulani match ball at South Africa 2010</a>, James Westwood, Goal, 2022.</li>
       <li id="src-19"><a href="https://www.si.com/edge/2014/05/06/adidas-brazuca-new-world-cup-soccer-ball">Be the Ball: The Brazuca is Adidas' High-tech New World Cup Soccer Ball</a>, Tim Newcomb, Sports Illustrated, 2014.</li>
       <li id="src-20"><a href="https://www.flashscore.co.uk/news/football-world-championship-something-s-up-is-the-2026-world-cup-ball-causing-problems-for-goalkeepers/IqNDinoA/">Is the 2026 World Cup ball causing problems for goalkeepers?</a>, Anthony Paphitis, Flashscore, 2026.</li>
-    </ol>
+    </Sources>
   </footer>
 </article>
 </main>
@@ -497,9 +496,6 @@
   .step p{font:400 20px/1.55 var(--tz-serif);margin:0;text-wrap:pretty}
   .step p+p{margin-top:.8em}
   .step .lede{font-size:clamp(19px,2vw,22px);line-height:1.5;color:var(--tz-ink2)}
-  .ref{font:600 .62em/0 var(--tz-font);margin:0 1px} /* as in the other stories */
-  .ref a{color:var(--tz-accent-text);text-decoration:none}
-  @media(pointer:coarse){.ref a{padding:12px 4px;margin:0 -3px}}
   .tz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   .chart{position:absolute;left:max(46vw,calc(50vw - var(--tz-max)/2 + 460px));right:var(--tz-pad);top:14%;bottom:14%;pointer-events:none}
@@ -527,10 +523,9 @@
   footer p{margin:0 0 .8em}
   footer .try{font:400 20px/1.55 var(--tz-serif);color:var(--tz-ink)}
   .try a:hover{color:var(--tz-accent-text)}
-  .sources-title{font-weight:600;color:var(--tz-ink);margin:28px 0 8px}
-  .sources{margin:0;padding-left:1.6em}
-  .sources li{margin:0 0 5px}
-  .sources a{color:inherit}
+  footer :global(.tz-sources h2){font-size:14px;line-height:1.5;margin:28px 0 8px}
+  footer :global(.tz-sources ol){margin:0}
+  footer :global(.tz-sources li){margin:0 0 5px}
 
   /* phones and tablets held upright: the scene stays on top and the text passes below it */
   @media(max-width:799px) and (min-height:501px),(max-width:1100px) and (min-height:501px) and (orientation:portrait){

@@ -10,5 +10,9 @@ export const load = async ({ params, fetch }) => {
   if (!league) error(404, 'Unknown league');
   const res = await fetch(dataPath(league));
   if (!res.ok) error(500, `Could not load data for ${league.name}`);
-  return { league, data: (await res.json()) as LeagueData };
+  const preview = { // for links to this page, and its description
+    title: `${league.name}: goals scored and conceded per game`,
+    summary: `Every ${league.name} team's goals scored and conceded per game, season by season. Pick a team and compare it with champions and relegated sides.`
+  };
+  return { league, preview, data: (await res.json()) as LeagueData };
 };

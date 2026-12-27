@@ -11,18 +11,11 @@
   let live = $state.raw<Awaited<ReturnType<typeof loadLive>>>(null);
   onMount(async () => { live = await loadLive(); });
   const rows = $derived(toRows(withLive(data.data, live)));
-  // link previews (messengers, social media): the title and description.
-  // A preview image needs the site's final address (og:image must be absolute); add it once that is known.
-  const title = $derived(`${data.league.name}: goals scored and conceded per game`);
-  const description = $derived(`Every ${data.league.name} team's goals scored and conceded per game, season by season. Pick a team and compare it with champions and relegated sides.`);
 </script>
 
 <svelte:head>
-  <title>{title} · trailingzero</title>
-  <meta name="description" content={description}>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content={title}>
-  <meta property="og:description" content={description}>
+  <title>{data.preview.title} · trailingzero</title>
+  <meta name="description" content={data.preview.summary}>
 </svelte:head>
 
 <header class="tz-wrap tz-tool-head">

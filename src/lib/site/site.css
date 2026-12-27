@@ -15,6 +15,7 @@
  --tz-line:light-dark(#dcdcda,#2e2e31);--tz-card:light-dark(#ffffff,#1b1b1d);--tz-accent:#e8561f;
  --tz-accent-text:light-dark(#b63c0d,#e8561f); /* ember for text: darker on light pages, so small text reaches 4.5:1 (WCAG AA) */
  --tz-focus:light-dark(#111113,#eeeeef);
+ --tz-field:color-mix(in srgb,var(--tz-ink2) 70%,var(--tz-bg)); /* outlines of text fields and menus: at least 3:1 (WCAG AA), in a page's own colours too */
  --tz-font:Barlow,"Barlow Stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;--tz-head:"Barlow Condensed","Barlow Condensed Stand-in",system-ui,sans-serif;
  --tz-serif:"Newsreader Variable","Newsreader Stand-in",Georgia,"Iowan Old Style",serif; /* story text and intros; titles are in --tz-head */
  /* the header: the page's own background (--tz-page-bg, which pages with their own colours set), a
@@ -173,7 +174,7 @@ h1+.tz-section{margin-top:0}
 .tz-share-panel .f{display:grid;gap:6px;color:var(--tz-page-ink2,var(--tz-ink2));font-size:13px;font-weight:500}
 .tz-share-panel label.f{padding-right:18px}
 .tz-share-panel .row{display:flex;gap:6px}
-.tz-share-panel input{flex:1;font:13px ui-monospace,Menlo,monospace;color:var(--tz-page-ink,var(--tz-ink));background:var(--tz-page-bg);border:1px solid var(--tz-page-line,var(--tz-line));border-radius:6px;min-height:34px;padding:0 8px}
+.tz-share-panel input{flex:1;font:13px ui-monospace,Menlo,monospace;color:var(--tz-page-ink,var(--tz-ink));background:var(--tz-page-bg);border:1px solid color-mix(in srgb,var(--tz-page-ink2,var(--tz-ink2)) 70%,var(--tz-page-bg));border-radius:6px;min-height:34px;padding:0 8px}
 .tz-share-panel .row button,.tz-share-panel .soc a,.tz-share-panel .soc button{font:inherit;font-size:13px;color:var(--tz-page-ink,var(--tz-ink));background:var(--tz-page-bg);border:1px solid var(--tz-page-line,var(--tz-line));cursor:pointer;margin:0;box-shadow:none}
 .tz-share-panel .row button{min-width:64px;border-radius:6px;padding:0 10px}
 .tz-share-panel .said{margin:0;font-size:13px}
@@ -215,14 +216,6 @@ html .tz-share-panel .row button:hover,html .tz-share-panel .soc a:hover,html .t
 .tz-article figcaption b{color:var(--tz-ink);font-weight:600}
 .tz-article>footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--tz-line)}
 .tz-article>footer p{font:14px/1.55 var(--tz-font);color:var(--tz-ink2)}
-/* citations in articles: <sup class="ref"><a href="#src-N">[N]</a></sup> and <ol class="sources"> */
-.tz-article sup.ref{font:600 .62em/0 var(--tz-font);margin:0 1px}
-.tz-article sup.ref a{color:var(--tz-accent-text);text-decoration:none}
-.tz-article .sources-title{font:600 15px/1.3 var(--tz-font);color:var(--tz-ink);margin:0 0 6px}
-.tz-article .sources{font:14px/1.5 var(--tz-font);color:var(--tz-ink2);padding-left:1.6em;margin:0 0 1.5em}
-.tz-article .sources li{scroll-margin-top:30vh}
-.tz-article .sources li:target{color:var(--tz-ink)}
-.tz-article .sources a{color:inherit}
 
 /* ---- fingers instead of a mouse: everything to tap is at least 44px high, and text fields use 16px text
    (iPhones zoom the page in when a field with smaller text is tapped) */
@@ -240,7 +233,6 @@ html .tz-share-panel .row button:hover,html .tz-share-panel .soc a:hover,html .t
  .tz-section-head a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
  /* short links in a line of text: a taller area to tap, without moving anything */
  .tz-meta a,.tz-crumbs a{display:inline-block;padding:12px 0;margin:-12px 0}
- sup.ref a{padding:12px 4px;margin:0 -3px}
  .tz-story-share>.tz-share>button{min-height:44px;padding:0 18px}
  .tz-share-panel input{font-size:16px;min-height:44px}
  .tz-share-panel .row button{min-width:72px;min-height:44px;font-size:15px}

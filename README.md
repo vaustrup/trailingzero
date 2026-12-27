@@ -44,6 +44,12 @@ summary, optional image). A tool is `src/routes/tools/<category>/<tool>/` with t
 `featured` for the home page) and a `README.md` on how it works. The lists and the home page pick them up by themselves (`src/lib/site/content.ts`).
 Pictures and data files for a story go in `static/stories/<slug>/`.
 
+Links to a story or tool show its title, summary and picture in messengers and on social networks, all from `meta.ts`
+(`src/lib/site/LinkPreview.svelte`). The picture is `preview`, a JPEG of about 1200 × 630, or `image` without one. It needs
+the site's full address, `https://trailingzero.net`, set in `src/lib/site/at.ts`; `check-links` looks for the files.
+
+A story's numbered references and its list of sources come from `src/lib/site/Sources.svelte`; how to use it is at the top of the file.
+
 Write addresses in pages with `at()`, not as plain `href="/…"`: `import { at } from '#lib/site/at.ts'`, then
 `<a href={at('/tools/')}>` or `<img src={at('/stories/<slug>/img/x.webp')} …>`. The pictures in `meta.ts` stay plain paths.
 
@@ -68,7 +74,7 @@ data that a tool needs but that doesn't belong in this repository. That runs by 
 `check-links`. Without the data the site can't be built. In `trailingzero-data` each topic has its own folder
 (`<topic>/<dataset>/`), so other subjects can sit alongside.
 
-The flight data is in `static/data/flights/`.
+The flight data is in `static/data/flights/`, and the world's borders for the zoom map in `static/data/borders/`.
 
 ## Tools and stories
 
@@ -79,4 +85,8 @@ How each one works is described in a README next to its page:
 | Goals scored and conceded per game | [goalsforagainst](src/routes/tools/sports/goalsforagainst/README.md), with the chart for stories and embeds |
 | World Cup balls in the wind tunnel | [football-wind-tunnel](src/routes/tools/sports/football-wind-tunnel/README.md) |
 | Flight by flight | [flight-globe](src/routes/tools/travel/flight-globe/README.md) |
+| Place by place | [zoom-map](src/routes/tools/travel/zoom-map/README.md) |
 | The Football That Was Too Perfect | [world-cup-balls](src/routes/stories/world-cup-balls/README.md) |
+| Borderline Absurd | [borderline-absurd](src/routes/stories/borderline-absurd/README.md) |
+| The circle that never grew | [glasgow-subway](src/routes/stories/glasgow-subway/README.md) |
+| Zoom map: a map for scroll stories, with your own stops and country colours | [zoom-map](src/lib/zoom-map/README.md) |

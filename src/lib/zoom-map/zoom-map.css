@@ -1,0 +1,95 @@
+/* The zoom map and the cards that scroll over it. A story sets its own colours and font on its class; these
+   defaults go with the site's own look. :where() lets any story rule win, whichever loads last. */
+:where(.zoom-map){
+ --sea:var(--tz-bg);--land:light-dark(#d6d6d8,#48484d);
+ --ink:#111113;--paper:#fff; /* borders and dark text; cards */
+ --over:light-dark(#111113,#fff); /* text and lines straight on the map */
+ --hover:#e8561f;
+ font:17px/1.5 var(--tz-font)}
+.zoom-map{color:var(--over)}
+:root:has(.zoom-map) .tz-footer{margin-top:0}
+.zoom-map h1,.zoom-map h2{line-height:1.05;font-weight:800;margin:0 0 .4em;text-wrap:balance}
+.zoom-map h1{font-size:clamp(38px,6vw,60px)}
+.zoom-map h2{font-size:28px}
+.zoom-map p{margin:0 0 .7em}
+.zoom-map p:last-child{margin:0}
+
+/* the map, in place below the site's header */
+.zoom-map .stage{position:fixed;inset:var(--tz-header-h) 0 auto;height:calc(100vh - var(--tz-header-h));height:calc(100lvh - var(--tz-header-h))}
+.zoom-map .map{width:100%;height:100%;display:block}
+/* top right: the countries crossed into so far, and the scale below them. They stay clear of the cards, on the left */
+.zoom-map .status{position:fixed;z-index:3;top:calc(var(--tz-header-h) + 12px);left:calc(5vw + 406px);right:16px;display:flex;flex-direction:column;align-items:flex-end;gap:16px;pointer-events:none}
+.zoom-map .where{min-height:36px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;align-items:center}
+.zoom-map .where span{padding:7px 12px 4px;border-radius:5px;color:var(--ink);font-weight:800;font-size:15px;line-height:1.3;border:2px solid var(--ink);animation:zoom-map-in .35s ease-out}
+@keyframes zoom-map-in{from{transform:translateX(14px);opacity:0}}
+.zoom-map .scale{font-size:14px;font-weight:600;text-align:center;color:var(--ink);background:#fffffff0;padding:5px 8px 6px;border-radius:5px}
+.zoom-map .scale i{display:block;height:5px;border:2px solid var(--ink);border-top:0}
+
+/* the text */
+.zoom-map main{position:relative;z-index:4;pointer-events:none}
+.zoom-map .step{min-height:165vh;display:flex;align-items:center;padding:0 5vw}
+.zoom-map .step.far{min-height:320vh}
+.zoom-map .step:first-child{align-items:flex-end;padding-bottom:40px;min-height:calc(100vh - var(--tz-header-h));min-height:calc(100svh - var(--tz-header-h))}
+.zoom-map .card{pointer-events:auto;width:min(390px,100%);background:var(--paper);color:var(--ink);padding:24px 24px 20px;border-radius:8px}
+/* white cards need an edge on the pale map */
+[data-theme=light] .zoom-map :is(.card:not(.intro),.scale){border:2px solid var(--ink)}
+.zoom-map .card b{font-weight:800}
+/* the opening sits in the empty Pacific, left of South America */
+.zoom-map .intro{background:none;color:var(--over);width:min(400px,24.5vw);padding:0}
+.zoom-map .intro h1{font-size:clamp(38px,4.8vw,76px)}
+/* the last card sits there too; the page ends with it, so it doesn't slide up over the points */
+.zoom-map .step:last-child{align-items:flex-end;padding-bottom:40px}
+.zoom-map .end{width:min(390px,27vw)}
+.zoom-map .big{font-size:46px;line-height:1;font-weight:800;margin:0 0 2px}
+.zoom-map .card:not(.intro) a:hover{color:var(--ink)}
+.zoom-map .card:not(.intro) :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.zoom-map .card .credit{margin-top:16px;font-size:13px}
+.zoom-map .credit a{overflow-wrap:anywhere}
+
+/* what comes after the last card; it covers the map */
+.zoom-map .after{position:relative;z-index:4;background:var(--sea)}
+
+/* the points on the world map: a dot to click, and its name on a small label (offset by --dx, --dy) */
+.zoom-map .points{position:fixed;z-index:3;inset:var(--tz-header-h) 0 auto;height:0}
+.zoom-map .points a{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;color:#fff;font-weight:800;font-size:15px;line-height:1;text-decoration:none}
+.zoom-map .points a::before{content:"";position:absolute;z-index:1;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.zoom-map .points span{position:absolute;left:var(--dx);top:var(--dy);transform:translate(-50%,-50%);white-space:nowrap;padding:7px 9px 4px;border-radius:5px;background:var(--ink)}
+.zoom-map .points span::after{content:"";position:absolute;inset:-5px -3px} /* a little more to aim at */
+.zoom-map .points a:hover,.zoom-map .points a:focus-visible{z-index:1;color:#fff;outline:none}
+/* White on the logo's orange is 3.6:1, below the site's 4.5:1 target: a deliberate choice, for the exact colour */
+.zoom-map .points a:is(:hover,:focus-visible)::before,.zoom-map .points a:is(:hover,:focus-visible) span{background:var(--hover)}
+.zoom-map .points a:is(:hover,:focus-visible)::before{border-color:#fff}
+.zoom-map .points a:focus-visible span{outline:3px solid var(--over)}
+/* back to the top: sticks to the bottom of the window, and stops above the footer */
+.zoom-map .corner{position:sticky;bottom:0;z-index:5;height:0}
+.zoom-map .to-top{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:3px 16px 0;border:2px solid var(--over);border-radius:5px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;line-height:1;text-decoration:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.zoom-map .to-top.on{visibility:visible;opacity:1}
+.zoom-map .to-top:hover{background:var(--hover);color:#fff}
+.zoom-map .to-top:focus-visible{outline:3px solid var(--ink);outline-offset:2px;background:var(--hover)}
+@media(max-width:1000px){
+ .zoom-map :is(.intro,.end){width:min(460px,100%)}
+ .zoom-map .intro h1{font-size:clamp(38px,6vw,60px)}
+}
+@media(max-width:760px){
+ .zoom-map .status{left:16px}
+ .zoom-map .points a{font-size:13px}
+ .zoom-map .to-top{right:12px;bottom:12px;padding:3px 0 0;font-size:18px}
+ .zoom-map .to-top .words{display:none}
+ .zoom-map .points span{padding:6px 6px 3px}
+ .zoom-map h2{font-size:24px}
+ .zoom-map .big{font-size:38px}
+ .zoom-map .step{padding:0 12px}
+ .zoom-map .card{width:100%;padding:18px 18px 15px}
+ .zoom-map .intro{padding:0 4px}
+ .zoom-map .step:first-child{padding-bottom:28px}
+ .zoom-map .step:last-child{padding-bottom:68px}
+ .zoom-map .end{width:100%}
+}
+/* phones held sideways */
+@media(max-height:500px){
+ .zoom-map .card:not(.intro){padding:14px 16px 11px;line-height:1.4}
+ .zoom-map h2{font-size:21px}
+ .zoom-map .big{font-size:30px}
+ .zoom-map .status{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.zoom-map .where span{animation:none}.zoom-map .to-top{transition:none}}

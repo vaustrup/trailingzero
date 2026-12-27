@@ -1,6 +1,7 @@
 <!--
   What the site records and stores. Keep it true: it has to change with the site, for example when src/lib/site/count.ts
-  sends something else, a page loads something from another server, or a new setting is saved.
+  sends something else, a page loads something from another server, or a new setting is saved. A tool that saves something in the
+  browser needs a note on its own page, like the one in src/routes/tools/travel/zoom-map/.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -47,8 +48,9 @@
   <section>
     <h2>On your device</h2>
     <p>If you choose the light or dark theme, your browser remembers it for your next visit. If you ask not to be
-      counted, it remembers that too. It also remembers that the logo animation has played until you close the tab. None of this
-      is sent anywhere.</p>
+      counted, it remembers that too. It also remembers that the logo animation has played until you close the tab.</p>
+    <p>Some tools and games also save what they need to work in your browser.
+      Tools that do this say so on their page. None of this is sent anywhere.</p>
   </section>
   <section>
     <h2>Contact</h2>
