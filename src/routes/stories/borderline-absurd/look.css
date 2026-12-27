@@ -1,0 +1,27 @@
+/* The exclaves story: yellow and pink countries on an indigo sea, or on a pale lilac one in light mode. */
+
+/* The site's header, footer and share panel take the story's colours. These win over site.css whichever loads last. */
+html:root[data-theme]{color-scheme:dark;
+ --tz-bg:#20215f;--tz-page-bg:#20215f;--tz-shade:28%;--tz-ink:#fff;--tz-ink2:#c9caec;--tz-line:#4a4da0;--tz-focus:#ffd02e;
+ --tz-accent-text:#ffd02e;--tz-page-card:#17174a}
+html:root[data-theme=light]{color-scheme:light;
+ --tz-bg:#ecebfa;--tz-page-bg:#ecebfa;--tz-shade:5%;--tz-ink:#17174a;--tz-ink2:#4a4b80;--tz-line:#c0c0e4;--tz-focus:#17174a;
+ --tz-accent-text:#a5360b;--tz-page-card:#fff}
+
+.exclaves{--sea:#20215f;--land:#4a4da0;--ink:#17174a;--over:#fff;
+ --host:#ffd02e;--ex:#ff4f8b; /* the country around, and the piece inside it (map.ts) */
+ font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif}
+[data-theme=light] .exclaves{--sea:#ecebfa;--land:#c3c3ec;--over:var(--ink)}
+@media(max-width:760px){.exclaves{font-size:16px}}
+
+@media(max-height:500px){.exclaves{font-size:15px}} /* phones held sideways */
+
+/* the numbers in the text, and the list of sources at the end (Sources.svelte) */
+.exclaves .tz-ref{font-family:inherit;font-size:13px;margin:0 0 0 2px}
+.exclaves .tz-ref a{color:#b63c0d}
+.exclaves .tz-sources{border-top:1px solid var(--tz-line)}
+.exclaves .tz-sources.wide{padding-bottom:88px} /* room for the button back to the top */
+.exclaves .tz-sources h2{font-size:22px;margin:0 0 14px}
+.exclaves .tz-sources :is(ol,.credit){color:var(--tz-ink2)}
+.exclaves .tz-sources li:target{color:var(--tz-ink)}
+.exclaves .tz-sources .credit{margin:24px 0 0;font-size:14px}
