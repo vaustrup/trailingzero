@@ -28,6 +28,9 @@
 :root[data-theme=dark]{color-scheme:dark;--tz-shade:28%}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--tz-header-h)} /* links to #anchors land below the sticky header */
+/* Cuts off whatever is wider than the window. On <html> as well as <body>: with <body> alone, browsers hand the rule to the
+   window, and phones then still lay the page out wider, so the header scrolls off before it sticks. */
+html{overflow-x:clip}
 body{background:var(--tz-bg)}
 /* header and footer: the page's own background, a shade darker */
 .tz-header,.tz-footer{background:color-mix(in srgb,var(--tz-page-bg),#000 var(--tz-shade))}

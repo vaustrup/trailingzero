@@ -59,8 +59,8 @@ html:root[data-theme]{color-scheme:light;
 .subway .brake{background:#fff;flex:1 1 120px;max-width:260px}
 .subway .brake:not([aria-disabled]):is(:active,.on){background:#cbbdd3}
 /* on the picture, where the games leave room for them */
-.subway .levels{position:absolute;top:10px;left:10px;display:flex;gap:8px}
-.subway .levels button{background:#241530e0;color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.subway .levels{position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);display:flex;gap:8px}
+.subway .levels button{background:#241530e0;color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 12px;font-size:14px;line-height:1.15;font-weight:600}
 .subway .levels button:hover{background:var(--ink)}
 .subway .play .say{min-height:3em;margin:12px 0 0;font-weight:600;color:#fff}
 .subway .pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(460px,100%)}
